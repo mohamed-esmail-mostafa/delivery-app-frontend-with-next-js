@@ -10,6 +10,8 @@
     "customers": "Customers",
     "analytics": "Analytics",
     "settings": "Settings",
+    "store-types": "Store Types",
+    "places": "Places",
     "groups": {
       "main": "Main",
       "management": "Management"

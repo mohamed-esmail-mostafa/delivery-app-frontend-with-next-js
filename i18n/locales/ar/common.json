@@ -46,5 +46,16 @@
   "min_characters": "كلمة المرور يجب ألا تقل عن 8 أحرف",
   "clear_filters": " مسح الفلاتر ",
   "delete-title":" مسح هذا العنصر ",
-  "delete-description":" هل انت متآكد من مسح هذا العنصر ؟   "
+  "delete-description":" هل انت متآكد من مسح هذا العنصر ؟   ",
+  "imagePicker": {
+    "uploading": "جاري رفع الصورة...",
+    "dragAndDrop": "اسحب وأفلت الصورة أو اضغط للرفع",
+    "replace": "تغيير",
+    "remove": "إزالة",
+    "hostedOnCloudinary": "مرفوعة على Cloudinary",
+    "invalidFileType": "يرجى اختيار ملف صورة صالح (PNG, JPG, WEBP, SVG, ICO).",
+    "fileTooLarge": "حجم الملف يتجاوز الحد المسموح ({{max}} ميجابايت).",
+    "uploadError": "فشل رفع الصورة",
+    "sizeHint": "PNG, JPG, WEBP, SVG · بحد أقصى {{max}} ميجابايت"
+  }
 }

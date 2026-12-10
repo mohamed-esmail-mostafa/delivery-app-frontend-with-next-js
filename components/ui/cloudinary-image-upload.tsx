@@ -31,9 +31,17 @@ export interface CloudinaryImageUploadLabels {
   invalidFileType?: string
   fileTooLarge?: string
   uploadError?: string
+  sizeHint?: string
 }
 
-interface CloudinaryImageUploadProps {
+export type CloudinaryImageVariant =
+  | "logo"
+  | "favicon"
+  | "banner"
+  | "square"
+  | "cover"
+
+export interface CloudinaryImageUploadProps {
   id: string
   label: string
   hint?: string
@@ -42,7 +50,7 @@ interface CloudinaryImageUploadProps {
   folder?: string
   accept?: string
   maxSizeMB?: number
-  variant?: "logo" | "favicon" | "banner"
+  variant?: CloudinaryImageVariant
   required?: boolean
   optionalLabel?: string
   disabled?: boolean
@@ -51,6 +59,7 @@ interface CloudinaryImageUploadProps {
   onChange: (value: CloudinaryUploadValue | null, meta?: UploadedImage) => void
   onUploadingChange?: (uploading: boolean) => void
   className?: string
+  previewClassName?: string
 }
 
 export function CloudinaryImageUpload({
@@ -71,12 +80,30 @@ export function CloudinaryImageUpload({
   onChange,
   onUploadingChange,
   className,
+  previewClassName,
 }: CloudinaryImageUploadProps) {
   const inputRef = React.useRef<HTMLInputElement>(null)
   const [isDragging, setIsDragging] = React.useState(false)
   const [isUploading, setIsUploading] = React.useState(false)
   const [localPreview, setLocalPreview] = React.useState<string | null>(null)
-  const [uploadError, setUploadError] = React.useState<string | null>(null)
+  const [uploadErrorState, setUploadErrorState] = React.useState<{
+    forValue: string | null
+    message: string
+  } | null>(null)
+  const normalizedValue = value ?? null
+  const uploadError =
+    uploadErrorState && uploadErrorState.forValue === normalizedValue
+      ? uploadErrorState.message
+      : null
+
+  const setUploadError = React.useCallback(
+    (message: string | null) => {
+      setUploadErrorState(
+        message ? { forValue: normalizedValue, message } : null
+      )
+    },
+    [normalizedValue]
+  )
 
   const revokeLocalPreview = React.useCallback((url: string | null) => {
     if (url && url.startsWith("blob:")) {
@@ -204,7 +231,14 @@ export function CloudinaryImageUpload({
       ? "size-20 rounded-xl p-2"
       : variant === "banner"
         ? "h-36 w-full rounded-xl p-2"
-        : "h-24 w-24 rounded-xl p-2 sm:h-28 sm:w-28"
+        : variant === "cover"
+          ? "h-40 w-full rounded-xl sm:w-44"
+          : variant === "square"
+            ? "size-28 rounded-xl p-1.5"
+            : "h-24 w-24 rounded-xl p-2 sm:h-28 sm:w-28"
+
+  const imageFitClass =
+    variant === "cover" ? "h-full w-full object-cover" : "max-h-full max-w-full object-contain"
 
   return (
     <FormField
@@ -247,13 +281,14 @@ export function CloudinaryImageUpload({
               <div
                 className={cn(
                   "relative flex shrink-0 items-center justify-center overflow-hidden border border-border/80 bg-background/90 shadow-2xs",
-                  previewFrameClass
+                  previewFrameClass,
+                  previewClassName
                 )}
               >
                 <img
                   src={displaySrc}
                   alt={label}
-                  className="max-h-full max-w-full object-contain"
+                  className={imageFitClass}
                 />
 
                 {isUploading && (
@@ -340,7 +375,7 @@ export function CloudinaryImageUpload({
                     : (labels?.dragAndDrop ?? "Drag & drop or click to upload")}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  PNG, JPG, WEBP, SVG · {maxSizeMB}MB max
+                  {labels?.sizeHint ?? `PNG, JPG, WEBP, SVG · ${maxSizeMB}MB max`}
                 </p>
               </div>
             </button>

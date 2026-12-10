@@ -8,12 +8,14 @@ import enHome from "./locales/en/home.json"
 import enSettings from "./locales/en/settings.json"
 import enCommon from "./locales/en/common.json"
 import enValidations from "./locales/en/validations.json"
+import enStoreTypes from "./locales/en/store-types.json"
 // Arabic Files
 import arDashboard from "./locales/ar/dashboard.json"
 import arHome from "./locales/ar/home.json"
 import arSettings from "./locales/ar/settings.json"
 import arCommon from "./locales/ar/common.json"
 import arValidations from "./locales/ar/validations.json"
+import arStoreTypes from "./locales/ar/store-types.json"
 
 if (!i18n.isInitialized) {
   i18n
@@ -26,14 +28,16 @@ if (!i18n.isInitialized) {
           home: enHome,
           settings: enSettings,
           common:enCommon,
-          validations:enValidations
+          validations:enValidations,
+          storeTypes:enStoreTypes
         },
         ar: {
           dashboard: arDashboard,
           home: arHome,
           settings: arSettings,
           common:arCommon,
-          validations:arValidations
+          validations:arValidations,
+          storeTypes:arStoreTypes
         },
       },
       supportedLngs: ["en", "ar"],
@@ -44,7 +48,8 @@ if (!i18n.isInitialized) {
         "home", 
         "settings",
         "common",
-        "validations"
+        "validations",
+        "storeTypes"
       ],
 
       detection: {

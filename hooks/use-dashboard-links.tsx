@@ -47,44 +47,20 @@ export default function useDashboardLinks() {
 
   const links = useMemo<DashboardLink[]>(
     () => [
+     
+     
       {
-        id: "overview",
-        label: t("nav.overview"),
-        href: "/dashboard",
-        icon: LayoutDashboard,
-        group: "main",
-        showInBottomNav: true,
-        exact: true,
-      },
-      {
-        id: "orders",
-        label: t("nav.orders"),
-        href: "/dashboard/orders",
-        icon: Package,
-        group: "main",
-        badge: 12,
-        showInBottomNav: true,
-      },
-      {
-        id: "deliveries",
-        label: t("nav.deliveries"),
-        href: "/dashboard/deliveries",
-        icon: Truck,
-        group: "main",
-        showInBottomNav: true,
-      },
-      {
-        id: "customers",
-        label: t("nav.customers"),
-        href: "/dashboard/customers",
-        icon: Users,
+        id: "store-types",
+        label: t("nav.store-types"),
+        href: "/dashboard/store-types",
+        icon: BarChart3,
         group: "management",
-        showInBottomNav: true,
+        showInBottomNav: false,
       },
       {
-        id: "analytics",
-        label: t("nav.analytics"),
-        href: "/dashboard/analytics",
+        id: "categories",
+        label: t("nav.places"),
+        href: "/dashboard/places",
         icon: BarChart3,
         group: "management",
         showInBottomNav: false,

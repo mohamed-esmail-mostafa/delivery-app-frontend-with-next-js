@@ -1,0 +1,85 @@
+{
+  "page": {
+    "title": "Store Types",
+    "subtitle": "Manage storefront categories and visual cards shown across places.",
+    "addAction": "Add Store Type",
+    "refresh": "Refresh",
+    "totalCount": "{{count}} store types",
+    "filteredCount": "{{shown}} of {{total}} store types"
+  },
+  "filters": {
+    "searchLabel": "Search store types",
+    "searchPlaceholder": "Search by English name, Arabic name, slug...",
+    "placeLabel": "Filter by place",
+    "allPlaces": "All Places",
+    "viewGrid": "Grid view",
+    "viewTable": "Table view",
+    "reset": "Reset filters"
+  },
+  "table": {
+    "caption": "Store types list",
+    "image": "Image",
+    "name": "Name",
+    "slug": "Slug",
+    "description": "Description",
+    "actions": "Actions",
+    "noDescription": "No description"
+  },
+  "card": {
+    "editAria": "Edit {{name}}",
+    "deleteAria": "Delete {{name}}",
+    "noImage": "No image"
+  },
+  "form": {
+    "createTitle": "Add Store Type",
+    "createDescription": "Create a new store type with bilingual names and an optional cover image.",
+    "editTitle": "Edit Store Type",
+    "editDescription": "Update store type details and media hosted on Cloudinary.",
+    "nameArLabel": "Arabic Name",
+    "nameArHint": "Also used to generate the URL slug automatically.",
+    "nameArPlaceholder": "مثال: مطاعم",
+    "nameEnLabel": "English Name",
+    "nameEnHint": "Displayed in English storefront and admin views.",
+    "nameEnPlaceholder": "e.g. Restaurants",
+    "descriptionLabel": "Description",
+    "descriptionHint": "Optional short summary up to 1000 characters.",
+    "descriptionPlaceholder": "Meals, fast food, cafés, and dining spots...",
+    "imageLabel": "Cover Image",
+    "imageHint": "Uploaded directly to Cloudinary under the store-types folder.",
+    "createSubmit": "Create Store Type",
+    "creating": "Creating...",
+    "updateSubmit": "Save Changes",
+    "updating": "Saving...",
+    "waitingUpload": "Uploading image...",
+    "cancel": "Cancel"
+  },
+  "deleteDialog": {
+    "title": "Delete Store Type",
+    "description": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+    "confirm": "Delete",
+    "deleting": "Deleting...",
+    "cancel": "Cancel"
+  },
+  "states": {
+    "loadErrorTitle": "Could not load store types",
+    "loadErrorDescription": "Please check your connection to the server and try again.",
+    "retry": "Retry",
+    "emptyTitle": "No store types yet",
+    "emptyDescription": "Create your first store type to organize merchants and storefronts.",
+    "noResultsTitle": "No matching store types",
+    "noResultsDescription": "Try adjusting your search query or selected place filter."
+  },
+  "feedback": {
+    "createSuccessTitle": "Store type created",
+    "createSuccessDescription": "\"{{name}}\" has been added.",
+    "updateSuccessTitle": "Store type updated",
+    "updateSuccessDescription": "\"{{name}}\" has been updated.",
+    "deleteSuccessTitle": "Store type deleted",
+    "deleteSuccessDescription": "\"{{name}}\" has been removed.",
+    "actionErrorTitle": "Operation failed",
+    "actionErrorDescription": "Something went wrong. Please try again.",
+    "uploadInProgress": "Please wait for the image upload to finish.",
+    "validationErrorTitle": "Please fix the highlighted errors",
+    "validationErrorDescription": "Check the required fields before submitting."
+  }
+}

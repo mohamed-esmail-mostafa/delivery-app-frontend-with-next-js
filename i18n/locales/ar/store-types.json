@@ -1,0 +1,85 @@
+{
+  "page": {
+    "title": "أنواع المتاجر",
+    "subtitle": "إدارة تصنيفات المتاجر والصور المعروضة للعملاء عبر المناطق.",
+    "addAction": "إضافة نوع متجر",
+    "refresh": "تحديث",
+    "totalCount": "{{count}} نوع متجر",
+    "filteredCount": "{{shown}} من {{total}} نوع متجر"
+  },
+  "filters": {
+    "searchLabel": "البحث في أنواع المتاجر",
+    "searchPlaceholder": "ابحث بالاسم العربي أو الإنجليزي أو المعرّف...",
+    "placeLabel": "تصفية حسب المنطقة",
+    "allPlaces": "كل المناطق",
+    "viewGrid": "عرض الشبكة",
+    "viewTable": "عرض الجدول",
+    "reset": "إعادة ضبط الفلاتر"
+  },
+  "table": {
+    "caption": "قائمة أنواع المتاجر",
+    "image": "الصورة",
+    "name": "الاسم",
+    "slug": "المعرّف (Slug)",
+    "description": "الوصف",
+    "actions": "الإجراءات",
+    "noDescription": "لا يوجد وصف"
+  },
+  "card": {
+    "editAria": "تعديل {{name}}",
+    "deleteAria": "حذف {{name}}",
+    "noImage": "بدون صورة"
+  },
+  "form": {
+    "createTitle": "إضافة نوع متجر",
+    "createDescription": "أضف نوع متجر جديداً بالاسمين العربي والإنجليزي مع صورة اختيارية.",
+    "editTitle": "تعديل نوع المتجر",
+    "editDescription": "حدّث بيانات نوع المتجر والصورة المرفوعة على Cloudinary.",
+    "nameArLabel": "الاسم بالعربية",
+    "nameArHint": "يُستخدم أيضاً لتوليد معرّف الرابط (Slug) تلقائياً.",
+    "nameArPlaceholder": "مثال: مطاعم",
+    "nameEnLabel": "الاسم بالإنجليزية",
+    "nameEnHint": "يظهر في الواجهة الإنجليزية ولوحة التحكم.",
+    "nameEnPlaceholder": "e.g. Restaurants",
+    "descriptionLabel": "الوصف",
+    "descriptionHint": "وصف مختصر اختياري بحد أقصى 1000 حرف.",
+    "descriptionPlaceholder": "وجبات سريعة، مطاعم، ومقاهي...",
+    "imageLabel": "صورة نوع المتجر",
+    "imageHint": "تُرفع مباشرة إلى Cloudinary داخل مجلد store-types.",
+    "createSubmit": "إضافة نوع المتجر",
+    "creating": "جاري الإضافة...",
+    "updateSubmit": "حفظ التغييرات",
+    "updating": "جاري الحفظ...",
+    "waitingUpload": "جاري رفع الصورة...",
+    "cancel": "إلغاء"
+  },
+  "deleteDialog": {
+    "title": "حذف نوع المتجر",
+    "description": "هل أنت متأكد من حذف \"{{name}}\"؟ لا يمكن التراجع عن هذا الإجراء.",
+    "confirm": "حذف",
+    "deleting": "جاري الحذف...",
+    "cancel": "إلغاء"
+  },
+  "states": {
+    "loadErrorTitle": "تعذر تحميل أنواع المتاجر",
+    "loadErrorDescription": "يرجى التحقق من الاتصال بالخادم والمحاولة مرة أخرى.",
+    "retry": "إعادة المحاولة",
+    "emptyTitle": "لا توجد أنواع متاجر بعد",
+    "emptyDescription": "أضف أول نوع متجر لتنظيم المتاجر والأقسام.",
+    "noResultsTitle": "لا توجد نتائج مطابقة",
+    "noResultsDescription": "جرّب تعديل كلمة البحث أو تصفية المنطقة."
+  },
+  "feedback": {
+    "createSuccessTitle": "تمت إضافة نوع المتجر",
+    "createSuccessDescription": "تمت إضافة \"{{name}}\" بنجاح.",
+    "updateSuccessTitle": "تم تحديث نوع المتجر",
+    "updateSuccessDescription": "تم تحديث \"{{name}}\" بنجاح.",
+    "deleteSuccessTitle": "تم حذف نوع المتجر",
+    "deleteSuccessDescription": "تم حذف \"{{name}}\" بنجاح.",
+    "actionErrorTitle": "فشلت العملية",
+    "actionErrorDescription": "حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى.",
+    "uploadInProgress": "يرجى الانتظار حتى يكتمل رفع الصورة.",
+    "validationErrorTitle": "يرجى تصحيح الأخطاء المحددة",
+    "validationErrorDescription": "تأكد من إكمال الحقول المطلوبة بشكل صحيح."
+  }
+}
