@@ -1,0 +1,141 @@
+{
+  "header": {
+    "brandName": "SwiftDeliver",
+    "deliverTo": "Deliver to",
+    "address": "Downtown, 24 Nile St",
+    "dashboard": "Dashboard",
+    "bag": "Bag",
+    "itemsCount_one": "{{count}} item",
+    "itemsCount_other": "{{count}} items"
+  },
+  "search": {
+    "eyebrow": "Fast local delivery",
+    "headline": "Fresh meals & essentials delivered in minutes",
+    "subheadline": "Order from top-rated kitchens and neighborhood stores with live tracking.",
+    "placeholder": "Search dishes, restaurants, or groceries...",
+    "clear": "Clear search",
+    "fastFilter": "Under 20 min",
+    "resultsCount_one": "{{count}} item found",
+    "resultsCount_other": "{{count}} items found",
+    "resetFilters": "Reset filters",
+    "emptyTitle": "No matching items",
+    "emptyDescription": "Try another keyword or switch to a different category."
+  },
+  "banners": {
+    "regionLabel": "Featured promotions",
+    "previous": "Previous banner",
+    "next": "Next banner",
+    "chooseSlide": "Choose promotion",
+    "slideLabel": "Banner {{current}} of {{total}}",
+    "cta": "Order now",
+    "items": {
+      "freeDelivery": {
+        "badge": "Limited Offer",
+        "title": "Zero delivery fee on your first 3 orders",
+        "description": "Use code SWIFT3 at checkout on orders over $15.",
+        "cta": "Claim offer"
+      },
+      "express": {
+        "badge": "Express Hub",
+        "title": "Groceries & daily essentials in 18 minutes",
+        "description": "Fresh bakery, coffee beans, and cold drinks dispatched nearby.",
+        "cta": "Shop express"
+      },
+      "combos": {
+        "badge": "Chef Picks",
+        "title": "25% off signature family meal combos",
+        "description": "Curated platters made fresh to order for lunch and dinner.",
+        "cta": "Explore combos"
+      }
+    }
+  },
+  "categories": {
+    "title": "Categories",
+    "subtitle": "Browse by craving or store type",
+    "viewAll": "All",
+    "items": {
+      "all": "All",
+      "burgers": "Burgers",
+      "pizza": "Pizza",
+      "bowls": "Fresh Bowls",
+      "coffee": "Coffee",
+      "desserts": "Desserts",
+      "groceries": "Groceries"
+    }
+  },
+  "products": {
+    "title": "Popular right now",
+    "subtitle": "Top-ordered picks near you",
+    "popularTag": "Popular",
+    "minutes": "{{count}} min",
+    "add": "Add",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "items": {
+      "smashBurger": {
+        "name": "Double Smash Brioche Burger",
+        "vendor": "Urban Grill House",
+        "description": "Seared beef patties, aged cheddar, caramelized onions, house sauce."
+      },
+      "trufflePizza": {
+        "name": "Wood-Fired Margherita Pizza",
+        "vendor": "Forno Artisan",
+        "description": "48-hour sourdough crust, San Marzano tomatoes, fresh mozzarella."
+      },
+      "harvestBowl": {
+        "name": "Roasted Salmon & Quinoa Bowl",
+        "vendor": "GreenLeaf Kitchen",
+        "description": "Herb-glazed salmon, avocado, edamame, sesame citrus dressing."
+      },
+      "icedLatte": {
+        "name": "Single-Origin Iced Spanish Latte",
+        "vendor": "Roast & Co.",
+        "description": "Double espresso over silky condensed milk and craft ice."
+      },
+      "pistachioTiramisu": {
+        "name": "Artisan Classic Tiramisu Cup",
+        "vendor": "Dolce Studio",
+        "description": "Espresso-soaked savoiardi layered with whipped mascarpone cream."
+      },
+      "organicBox": {
+        "name": "Morning Essentials Fresh Box",
+        "vendor": "SwiftMart Express",
+        "description": "Sourdough loaf, free-range eggs, Hass avocados, and Greek yogurt."
+      },
+      "crispyChicken": {
+        "name": "Crispy Herb Chicken Wrap",
+        "vendor": "Urban Grill House",
+        "description": "Warm flatbread, crunchy chicken tenders, pickled slaw, garlic aioli."
+      },
+      "matchaTonic": {
+        "name": "Ceremonial Cold Whisk Matcha",
+        "vendor": "Roast & Co.",
+        "description": "First-harvest Uji matcha whisked cold with oat milk."
+      }
+    }
+  },
+  "cart": {
+    "title": "Your Delivery Bag",
+    "description": "Review your items before placing your order.",
+    "emptyTitle": "Your bag is empty",
+    "emptyDescription": "Add popular items from the menu to get started.",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Delivery fee",
+    "free": "Free",
+    "total": "Total",
+    "checkout": "Place Order",
+    "clear": "Clear bag",
+    "orderConfirmed": "Order placed! Your courier will be assigned shortly."
+  },
+  "bottomNav": {
+    "ariaLabel": "Storefront navigation",
+    "home": "Home",
+    "categories": "Categories",
+    "popular": "Popular",
+    "dashboard": "Dashboard",
+    "more": "More",
+    "menuTitle": "Quick Menu",
+    "menuDescription": "Jump to sections, open your bag, or adjust display preferences.",
+    "openBag": "Open delivery bag"
+  }
+}

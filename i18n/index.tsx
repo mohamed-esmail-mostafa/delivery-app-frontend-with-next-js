@@ -1,0 +1,65 @@
+import i18n from "i18next"
+import { initReactI18next } from "react-i18next"
+import LanguageDetector from "i18next-browser-languagedetector"
+
+// English Files
+import enDashboard from "./locales/en/dashboard.json"
+import enHome from "./locales/en/home.json"
+import enSettings from "./locales/en/settings.json"
+import enCommon from "./locales/en/common.json"
+import enValidations from "./locales/en/validations.json"
+// Arabic Files
+import arDashboard from "./locales/ar/dashboard.json"
+import arHome from "./locales/ar/home.json"
+import arSettings from "./locales/ar/settings.json"
+import arCommon from "./locales/ar/common.json"
+import arValidations from "./locales/ar/validations.json"
+
+if (!i18n.isInitialized) {
+  i18n
+    .use(LanguageDetector)
+    .use(initReactI18next)
+    .init({
+      resources: {
+        en: {
+          dashboard: enDashboard,
+          home: enHome,
+          settings: enSettings,
+          common:enCommon,
+          validations:enValidations
+        },
+        ar: {
+          dashboard: arDashboard,
+          home: arHome,
+          settings: arSettings,
+          common:arCommon,
+          validations:arValidations
+        },
+      },
+      supportedLngs: ["en", "ar"],
+      fallbackLng: "ar",
+      defaultNS: "dashboard",
+      ns: [
+        "dashboard", 
+        "home", 
+        "settings",
+        "common",
+        "validations"
+      ],
+
+      detection: {
+        order: ["localStorage", "navigator"],
+        caches: ["localStorage"],
+      },
+
+      interpolation: {
+        escapeValue: false,
+      },
+
+      react: {
+        useSuspense: false,
+      },
+    })
+}
+
+export default i18n

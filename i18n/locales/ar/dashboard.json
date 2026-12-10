@@ -1,0 +1,45 @@
+{
+  "brand": {
+    "name": "سويفت ديليفري",
+    "subtitle": "مركز العمليات"
+  },
+  "nav": {
+    "overview": "نظرة عامة",
+    "orders": "الطلبات",
+    "deliveries": "التوصيلات",
+    "customers": "العملاء",
+    "analytics": "التحليلات",
+    "settings": "الإعدادات",
+    "groups": {
+      "main": "الرئيسية",
+      "management": "الإدارة"
+    }
+  },
+  "header": {
+    "searchPlaceholder": "ابحث في الطلبات والمناديب...",
+    "notifications": "الإشعارات",
+    "noNotifications": "لا توجد إشعارات جديدة حالياً.",
+    "collapseSidebar": "طي القائمة الجانبية",
+    "expandSidebar": "توسيع القائمة الجانبية"
+  },
+  "bottomNav": {
+    "ariaLabel": "التنقل السفلي",
+    "more": "المزيد",
+    "menuTitle": "قائمة لوحة التحكم",
+    "menuDescription": "انتقل بين الأقسام وعدّل تفضيلاتك بسهولة."
+  },
+  "user": {
+    "name": "محمد أحمد",
+    "role": "مدير العمليات",
+    "initials": "م أ",
+    "profile": "الملف الشخصي",
+    "preferences": "التفضيلات",
+    "logout": "تسجيل الخروج"
+  },
+  "actions": {
+    "switchLanguage": "تغيير اللغة",
+    "toggleTheme": "تبديل المظهر",
+    "lightMode": "فاتح",
+    "darkMode": "داكن"
+  }
+}

@@ -1,0 +1,477 @@
+<div className="p-6 mx-auto space-y-6">
+      {/* Header */}
+
+      <PageHeader
+        icon={<Settings className="w-6 h-6 text-white" />}
+        title={t('settings.title')}
+        subtitle={t('settings.subtitle')}
+      />
+
+      <form onSubmit={formik.handleSubmit}>
+        <Tabs defaultValue="general" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-7 bg-slate-100 dark:bg-slate-800 p-1">
+            <TabsTrigger value="general">{t('settings.generalSettings')}</TabsTrigger>
+            <TabsTrigger value="appearance">{t('settings.appearance')}</TabsTrigger>
+            <TabsTrigger value="contact">{t('settings.contactInfo')}</TabsTrigger>
+            <TabsTrigger value="social">{t('settings.socialMedia')}</TabsTrigger>
+            <TabsTrigger value="support">{t('settings.supportInfo')}</TabsTrigger>
+            <TabsTrigger value="order">{t('settings.orderInfo')}</TabsTrigger>
+            <TabsTrigger value="updates">{t('settings.appUpdates')}</TabsTrigger>
+          </TabsList>
+
+          {/* General Settings Tab */}
+          <TabsContent value="general" className="space-y-6">
+            <Card className="border-slate-200 dark:border-slate-800 shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-xl">{t('settings.generalSettings')}</CardTitle>
+                <CardDescription>{t('settings.basicInfo')}</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* App Name English */}
+                  <div className="space-y-2">
+                    <Label htmlFor="name_en" className="text-sm font-medium">
+                      {t('settings.appNameEn')}
+                    </Label>
+                    <Input
+                      id="name_en"
+                      name="name_en"
+                      type="text"
+                      placeholder={t('settings.appNamePlaceholder')}
+                      value={formik.values.name_en}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      className="h-11"
+                    />
+                    {formik.touched.name_en && formik.errors.name_en && (
+                      <p className="text-sm text-red-500 flex items-center gap-1">
+                        <AlertCircle className="w-4 h-4" />
+                        {formik.errors.name_en}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* App Name Arabic */}
+                  <div className="space-y-2">
+                    <Label htmlFor="name_ar" className="text-sm font-medium">
+                      {t('settings.appNameAr')}
+                    </Label>
+                    <Input
+                      id="name_ar"
+                      name="name_ar"
+                      type="text"
+                      placeholder={t('settings.appNamePlaceholder')}
+                      value={formik.values.name_ar}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      className="h-11"
+                    />
+                    {formik.touched.name_ar && formik.errors.name_ar && (
+                      <p className="text-sm text-red-500 flex items-center gap-1">
+                        <AlertCircle className="w-4 h-4" />
+                        {formik.errors.name_ar}
+                      </p>
+                    )}
+                  </div>
+
+                 
+
+
+                 
+
+                  {/* URL */}
+                 
+                </div>
+
+                {/* Description */}
+                <div className="space-y-2">
+                  <Label htmlFor="description" className="text-sm font-medium">
+                    {t('settings.description')}
+                  </Label>
+                  <Input
+                    id="description"
+                    name="description"
+                    type="text"
+                    placeholder={t('places.enterDescription')}
+                    value={formik.values.description}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    className="h-11"
+                  />
+                  {formik.touched.description && formik.errors.description && (
+                    <p className="text-sm text-red-500 flex items-center gap-1">
+                      <AlertCircle className="w-4 h-4" />
+                      {formik.errors.description}
+                    </p>
+                  )}
+                </div>
+
+                {/* Maintenance Mode */}
+                <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-700">
+                  <div className="flex items-center space-x-3 p-4 bg-slate-50 dark:bg-slate-900 rounded-lg">
+                    <Checkbox
+                      id="maintenance_mode"
+                      checked={formik.values.maintenance_mode}
+                      onCheckedChange={(checked) =>
+                        formik.setFieldValue('maintenance_mode', checked)
+                      }
+                    />
+                    <label
+                      htmlFor="maintenance_mode"
+                      className="text-sm font-medium leading-none cursor-pointer"
+                    >
+                      {t('settings.enableMaintenance')}
+                    </label>
+                  </div>
+
+                  {formik.values.maintenance_mode && (
+                    <div className="space-y-2 animate-in slide-in-from-top-2">
+                      <Label htmlFor="maintenance_message" className="text-sm font-medium">
+                        {t('settings.maintenanceMessage')}
+                      </Label>
+                      <Input
+                        id="maintenance_message"
+                        name="maintenance_message"
+                        type="text"
+                        placeholder={t('settings.maintenanceMessagePlaceholder')}
+                        value={formik.values.maintenance_message}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        className="h-11"
+                      />
+                      {formik.touched.maintenance_message && formik.errors.maintenance_message && (
+                        <p className="text-sm text-red-500 flex items-center gap-1">
+                          <AlertCircle className="w-4 h-4" />
+                          {formik.errors.maintenance_message}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Appearance Tab */}
+          <TabsContent value="appearance" className="space-y-6">
+            <Card className="border-slate-200 dark:border-slate-800 shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-xl">{t('settings.appearance')}</CardTitle>
+                <CardDescription>{t('settings.uploadImages')}</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {/* Logo Upload */}
+                <div className="space-y-2">
+                  <Label className="text-sm font-medium">{t('settings.logo')}</Label>
+                  <div className="flex items-start gap-4">
+                    {logoPreview ? (
+                      <div className="relative w-32 h-32 rounded-lg border-2 border-slate-200 dark:border-slate-700 overflow-hidden">
+                        <img
+                          src={logoPreview}
+                          alt="Logo preview"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-32 h-32 rounded-lg border-2 border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center bg-slate-50 dark:bg-slate-900">
+                        <ImageIcon className="w-8 h-8 text-slate-400" />
+                      </div>
+                    )}
+                    <div className="flex-1 space-y-2">
+                      <p className="text-sm text-slate-600 dark:text-slate-400">
+                        {logoPreview ? t('settings.currentLogo') : t('settings.noLogo')}
+                      </p>
+                      <label htmlFor="logo-upload">
+                        <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg cursor-pointer transition-colors">
+                          <Upload className="w-4 h-4" />
+                          {t('settings.uploadLogo')}
+                        </div>
+                        <input
+                          id="logo-upload"
+                          type="file"
+                          accept="image/*"
+                          // onChange={handleLogoChange}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Banner Upload */}
+                
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Contact Info Tab */}
+          <TabsContent value="contact" className="space-y-6">
+            <Card className="border-slate-200 dark:border-slate-800 shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-xl">{t('settings.contactInfo')}</CardTitle>
+                <CardDescription>{t('settings.primaryContact')}</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Email */}
+                  <div className="space-y-2">
+                    <Label htmlFor="email" className="text-sm font-medium flex items-center gap-2">
+                      <Mail className="w-4 h-4" />
+                      {t('settings.email')}
+                    </Label>
+                    <Input
+                      id="email"
+                      name="email"
+                      type="email"
+                      placeholder={t('settings.emailPlaceholder')}
+                      value={formik.values.email}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      className="h-11"
+                    />
+                    {formik.touched.email && formik.errors.email && (
+                      <p className="text-sm text-red-500 flex items-center gap-1">
+                        <AlertCircle className="w-4 h-4" />
+                        {formik.errors.email}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Phone */}
+                  <div className="space-y-2">
+                    <Label htmlFor="phone" className="text-sm font-medium flex items-center gap-2">
+                      <Phone className="w-4 h-4" />
+                      {t('settings.phone')}
+                    </Label>
+                    <Input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      placeholder={t('settings.phonePlaceholder')}
+                      value={formik.values.phone}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      className="h-11"
+                    />
+                    {formik.touched.phone && formik.errors.phone && (
+                      <p className="text-sm text-red-500 flex items-center gap-1">
+                        <AlertCircle className="w-4 h-4" />
+                        {formik.errors.phone}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Address */}
+                <div className="space-y-2">
+                  <Label htmlFor="address" className="text-sm font-medium flex items-center gap-2">
+                    <MapPin className="w-4 h-4" />
+                    {t('settings.address')}
+                  </Label>
+                  <Input
+                    id="address"
+                    name="address"
+                    type="text"
+                    placeholder={t('settings.addressPlaceholder')}
+                    value={formik.values.address}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    className="h-11"
+                  />
+                  {formik.touched.address && formik.errors.address && (
+                    <p className="text-sm text-red-500 flex items-center gap-1">
+                      <AlertCircle className="w-4 h-4" />
+                      {formik.errors.address}
+                    </p>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Social Media Tab */}
+          <TabsContent value="social" className="space-y-6">
+            <Card className="border-slate-200 dark:border-slate-800 shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-xl">{t('settings.socialMedia')}</CardTitle>
+                <CardDescription>{t('settings.socialLinks')}</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Facebook */}
+               
+
+                  {/* Instagram */}
+                
+
+                  {/* Twitter */}
+                 
+
+                  {/* WhatsApp */}
+                  <div className="space-y-2">
+                    <Label htmlFor="whatsapp" className="text-sm font-medium flex items-center gap-2">
+                      <MessageCircle className="w-4 h-4" />
+                      {t('settings.whatsapp')}
+                    </Label>
+                    <Input
+                      id="whatsapp"
+                      name="whatsapp"
+                      type="tel"
+                      placeholder={t('settings.whatsappPlaceholder')}
+                      value={formik.values.whatsapp}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      className="h-11"
+                    />
+                  </div>
+
+                
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Support Info Tab */}
+          <TabsContent value="support" className="space-y-6">
+            <Card className="border-slate-200 dark:border-slate-800 shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-xl">{t('settings.supportInfo')}</CardTitle>
+                <CardDescription>{t('settings.supportDetails')}</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Support Phone */}
+                  <div className="space-y-2">
+                    <Label htmlFor="support_phone" className="text-sm font-medium">
+                      {t('settings.supportPhone')}
+                    </Label>
+                    <Input
+                      id="support_phone"
+                      name="support_phone"
+                      type="tel"
+                      placeholder={t('settings.supportPhonePlaceholder')}
+                      value={formik.values.support_phone}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      className="h-11"
+                    />
+                  </div>
+
+                  {/* Support Email */}
+                  <div className="space-y-2">
+                    <Label htmlFor="support_email" className="text-sm font-medium">
+                      {t('settings.supportEmail')}
+                    </Label>
+                    <Input
+                      id="support_email"
+                      name="support_email"
+                      type="email"
+                      placeholder={t('settings.supportEmailPlaceholder')}
+                      value={formik.values.support_email}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      className="h-11"
+                    />
+                    {formik.touched.support_email && formik.errors.support_email && (
+                      <p className="text-sm text-red-500 flex items-center gap-1">
+                        <AlertCircle className="w-4 h-4" />
+                        {formik.errors.support_email}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Support WhatsApp */}
+                  <div className="space-y-2">
+                    <Label htmlFor="support_whatsapp" className="text-sm font-medium">
+                      {t('settings.supportWhatsapp')}
+                    </Label>
+                    <Input
+                      id="support_whatsapp"
+                      name="support_whatsapp"
+                      type="tel"
+                      placeholder={t('settings.supportWhatsappPlaceholder')}
+                      value={formik.values.support_whatsapp}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      className="h-11"
+                    />
+                  </div>
+
+                  {/* Support Chat */}
+               
+                  {/* Support Hours */}
+                
+                </div>
+
+                {/* Support Address */}
+             
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+
+          <TabsContent value="order" className="space-y-6">
+            <Card className="border-slate-200 dark:border-slate-800 shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-xl">{t('settings.orderInfo')}</CardTitle>
+                <CardDescription>{t('settings.orderDetails')}</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Support Phone */}
+                  <div className="space-y-2">
+                    <Label htmlFor="order_ratio" className="text-sm font-medium">
+                      {t('settings.order-ratio')}
+                    </Label>
+                    <Input
+                      id="order_ratio"
+                      name="order_extra_ratio"
+                      type="text"
+                      placeholder={t('settings.order-ratio-placeholder')}
+                      value={formik.values.order_extra_ratio}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      className="h-11"
+                    />
+                  </div>
+
+
+
+
+
+
+
+                </div>
+
+
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+        
+          {/* Colors Tab */}
+
+        </Tabs>
+
+        {/* Submit Button */}
+        <div className="flex justify-end gap-3 mt-6">
+          <Button
+            type="submit"
+            disabled={formik.isSubmitting}
+            className="bg-primary hover:bg-primary/90 text-white px-8 h-11 shadow-lg"
+          >
+            {formik.isSubmitting ? (
+              <>
+                <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                {t('common.saving')}
+              </>
+            ) : (
+              <>
+                <Save className="w-5 h-5 mr-2" />
+                {t('settings.updateSettings')}
+              </>
+            )}
+          </Button>
+        </div>
+      </form>
+    </div>

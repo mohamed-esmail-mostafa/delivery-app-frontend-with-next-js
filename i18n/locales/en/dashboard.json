@@ -1,0 +1,45 @@
+{
+  "brand": {
+    "name": "SwiftDeliver",
+    "subtitle": "Operations Hub"
+  },
+  "nav": {
+    "overview": "Overview",
+    "orders": "Orders",
+    "deliveries": "Deliveries",
+    "customers": "Customers",
+    "analytics": "Analytics",
+    "settings": "Settings",
+    "groups": {
+      "main": "Main",
+      "management": "Management"
+    }
+  },
+  "header": {
+    "searchPlaceholder": "Search orders, couriers...",
+    "notifications": "Notifications",
+    "noNotifications": "All caught up. No new alerts.",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar"
+  },
+  "bottomNav": {
+    "ariaLabel": "Mobile navigation",
+    "more": "More",
+    "menuTitle": "Dashboard Menu",
+    "menuDescription": "Navigate across sections and adjust your preferences."
+  },
+  "user": {
+    "name": "Mohamed Ahmed",
+    "role": "Operations Manager",
+    "initials": "MA",
+    "profile": "Profile",
+    "preferences": "Preferences",
+    "logout": "Sign out"
+  },
+  "actions": {
+    "switchLanguage": "Switch language",
+    "toggleTheme": "Toggle theme",
+    "lightMode": "Light",
+    "darkMode": "Dark"
+  }
+}

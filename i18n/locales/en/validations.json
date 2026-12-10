@@ -1,0 +1,8 @@
+{
+  "required": "This field is required",
+  "min": "Must be at least {{count}} characters",
+  "max": "Must be at most {{count}} characters",
+  "not-valid-email": "Please enter a valid email address",
+  "invalid-number": "Please enter a valid number",
+  "ratio-range": "Ratio must be between 0 and 100"
+}
