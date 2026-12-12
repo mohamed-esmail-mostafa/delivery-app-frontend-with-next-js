@@ -10,6 +10,7 @@ import {
   Settings,
   Truck,
   Users,
+  Users2,
   type LucideIcon,
 } from "lucide-react"
 
@@ -70,6 +71,14 @@ export default function useDashboardLinks() {
         label: t("nav.settings"),
         href: "/dashboard/settings",
         icon: Settings,
+        group: "management",
+        showInBottomNav: false,
+      },
+      {
+        id: "users",
+        label: t("nav.users"),
+        href: "/dashboard/users",
+        icon: Users2,
         group: "management",
         showInBottomNav: false,
       },

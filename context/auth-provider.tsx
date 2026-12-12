@@ -18,6 +18,7 @@ interface AuthContextType {
     isAuthenticated: boolean;
     refetch: () => void;
     signOut: () => Promise<void>;
+    // refetchSession: () => Promise<void>;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);

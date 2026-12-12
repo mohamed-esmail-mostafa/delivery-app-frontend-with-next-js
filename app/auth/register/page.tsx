@@ -1,71 +1,46 @@
+
 "use client";
 
-import AuthForm from "@/components/auth/auth-form";
-
-import { toast } from "@/components/ui/toast";
+import RegisterForm from "@/components/auth/register-form";
 import useRegister from "@/hooks/auth/use-register";
-import useImports from "@/hooks/use-imports";
-import { authClient } from "@/lib/auth-client";
-import { useFormik } from "formik";
-import * as Yup from 'yup'
 
 export default function RegisterPage() {
-  const { tValidations } = useImports()
-  const {formik}=useRegister()
-  // const handleRegister = async ({ values }: any) => {
-  //   const { data, error } =
-  //     await authClient.signUp.email({
-  //       name: values.name,
-  //       email: values.email,
-  //       password: values.password,
-  //     });
-  //   if (error) {
-  //     console.log(error.message);
-  //     return;
-  //   }
-  //   console.log(data);
-  // };
+    const { formik } = useRegister();
 
-  // const formik = useFormik({
-  //   initialValues: {
-  //     name: '',
-  //     email: '',
-  //     password: ''
-  //   },
-  //   validationSchema: Yup.object({
-  //     name: Yup.string().required(tValidations('required')).min(2, tValidations('min')),
-  //     email: Yup.string().required(tValidations('required')).email(tValidations('not-valid-email')),
-  //     password: Yup.string().required(tValidations('required')).min(2, tValidations('min')),
-  //   }),
-  //   onSubmit: async (values) => {
-  //     const { data, error } = await authClient.signUp.email({
-  //       name: values.name,
-  //       email: values.email,
-  //       password: values.password,
-  //     })
+    return (
+        <main className="min-h-screen grid lg:grid-cols-2 bg-background">
+            {/* Brand Section */}
+            <section className="hidden lg:flex flex-col justify-between p-12 bg-primary text-primary-foreground">
+                <div>
+                    <h1 className="text-3xl font-bold tracking-tight">
+                        Your Brand
+                    </h1>
+                    <p className="mt-2 text-primary-foreground/70">
+                        Your digital experience starts here.
+                    </p>
+                </div>
 
-  //     if (error) {
-  //       console.log(error.message);
-        
-  //       toast.add({
-  //         title:"Errpr",
-  //         description:"DEs"
-  //       })
+                <div className="max-w-lg space-y-5">
+                    <div className="text-5xl font-bold leading-tight">
+                        Build something amazing.
+                    </div>
+                    <p className="text-lg text-primary-foreground/75">
+                        Create your account and get access to everything
+                        you need in one place.
+                    </p>
+                </div>
 
-  //       return;
-  //     }
+                <p className="text-sm text-primary-foreground/60">
+                    © {new Date().getFullYear()} Your Brand. All rights reserved.
+                </p>
+            </section>
 
-  //     console.log(data);
-  //      toast.add({
-  //         title:"Succee",
-  //         description:"DEs"
-  //       })
-  //   }
-  // })
-
-  return (
-    <div className="flex justify-center items-center h-screen">
-      <AuthForm formik={formik} />
-    </div>
-  );
+            {/* Form Section */}
+            <section className="flex items-center justify-center p-5 sm:p-10">
+                <div className="w-full max-w-md">
+                    <RegisterForm formik={formik} />
+                </div>
+            </section>
+        </main>
+    );
 }

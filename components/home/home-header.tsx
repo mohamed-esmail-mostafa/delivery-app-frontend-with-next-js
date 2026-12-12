@@ -10,6 +10,8 @@ import LanguageSwitcher from "@/components/ui/language-switcher"
 import ThemeSwitcher from "@/components/ui/theme-switcher"
 import { Sheet } from "../ui/sheet"
 import HomeSelectPlace from "./home-select-place"
+import useAuth from "@/hooks/auth/use-auth"
+import AuthMenu from "../ui/auth-menu"
 
 interface HomeHeaderProps {
   totalItems: number
@@ -21,6 +23,7 @@ export default function HomeHeader({
   onOpenCart,
 }: HomeHeaderProps) {
   const { t } = useTranslation("home")
+  const {isAuthenticated}=useAuth()
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-md">
@@ -58,15 +61,7 @@ export default function HomeHeader({
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            className="hidden h-8 rounded-lg border-border/80 hover:border-primary/40 hover:bg-primary/10 hover:text-primary md:inline-flex"
-            render={<Link href="/dashboard" />}
-          >
-            <LayoutDashboard className="size-3.5" aria-hidden="true" />
-            <span>{t("header.dashboard")}</span>
-          </Button>
+          <AuthMenu />
 
           <LanguageSwitcher
             variant="outline"

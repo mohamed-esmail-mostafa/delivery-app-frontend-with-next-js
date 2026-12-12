@@ -12,6 +12,7 @@
     "settings": "Settings",
     "store-types": "Store Types",
     "places": "Places",
+    "users":"Users",
     "groups": {
       "main": "Main",
       "management": "Management"

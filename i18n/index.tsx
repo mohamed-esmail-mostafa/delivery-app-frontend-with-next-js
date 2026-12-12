@@ -9,6 +9,8 @@ import enSettings from "./locales/en/settings.json"
 import enCommon from "./locales/en/common.json"
 import enValidations from "./locales/en/validations.json"
 import enStoreTypes from "./locales/en/store-types.json"
+import enAuth from './locales/en/auth.json'
+import enUsers from './locales/en/users.json'
 // Arabic Files
 import arDashboard from "./locales/ar/dashboard.json"
 import arHome from "./locales/ar/home.json"
@@ -16,6 +18,8 @@ import arSettings from "./locales/ar/settings.json"
 import arCommon from "./locales/ar/common.json"
 import arValidations from "./locales/ar/validations.json"
 import arStoreTypes from "./locales/ar/store-types.json"
+import arAuth from './locales/en/auth.json'
+import arUsers from './locales/ar/users.json'
 
 if (!i18n.isInitialized) {
   i18n
@@ -29,7 +33,9 @@ if (!i18n.isInitialized) {
           settings: enSettings,
           common:enCommon,
           validations:enValidations,
-          storeTypes:enStoreTypes
+          storeTypes:enStoreTypes,
+          auth :enAuth,
+          users:enUsers
         },
         ar: {
           dashboard: arDashboard,
@@ -37,7 +43,9 @@ if (!i18n.isInitialized) {
           settings: arSettings,
           common:arCommon,
           validations:arValidations,
-          storeTypes:arStoreTypes
+          storeTypes:arStoreTypes,
+          auth : arAuth,
+          users:arUsers
         },
       },
       supportedLngs: ["en", "ar"],
@@ -49,7 +57,9 @@ if (!i18n.isInitialized) {
         "settings",
         "common",
         "validations",
-        "storeTypes"
+        "storeTypes",
+        "auth",
+        "users"
       ],
 
       detection: {

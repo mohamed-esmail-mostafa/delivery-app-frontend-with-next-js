@@ -4,6 +4,7 @@ import { ThemeProvider } from '@/context/theme-provider'
 import React from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { AuthProvider } from '@/context/auth-provider'
+import CookieProvider from '@/context/cookie-provider'
 export default function Providers({ children }: { children: React.ReactNode }) {
   const queryClient = new QueryClient()
 
@@ -12,9 +13,10 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       <I18nProvider>
         <ThemeProvider>
           <AuthProvider>
-            {children}
+            <CookieProvider>
+              {children}
+            </CookieProvider>
           </AuthProvider>
-          
         </ThemeProvider>
       </I18nProvider>
     </QueryClientProvider>

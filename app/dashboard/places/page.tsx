@@ -6,12 +6,15 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import PageHeader from '@/components/ui/page-header'
 import usePlaces from '@/hooks/places/use-places'
+import useStoreTypes from '@/hooks/store-types/use-store-types'
 import { api } from '@/lib/axios'
 import React, { useEffect, useState } from 'react'
 
 export default function page() {
     const { data, isLoading, error, refetch } = usePlaces()
+    const {data:store_types , isLoading:store_types_loading}=useStoreTypes()
     const [showDialog,setShowDialog]=useState(false)
+    console.log(store_types)
     return (
         <div>
             <PageHeader title="places">

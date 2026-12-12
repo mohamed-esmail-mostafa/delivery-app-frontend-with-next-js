@@ -21,6 +21,7 @@ import LanguageSwitcher from "@/components/ui/language-switcher"
 import ThemeSwitcher from "@/components/ui/theme-switcher"
 import useDashboardLinks from "@/hooks/use-dashboard-links"
 import { cn } from "@/lib/utils"
+import AuthMenu from "../ui/auth-menu"
 
 interface DashboardHeaderProps {
   className?: string
@@ -112,7 +113,7 @@ export default function DashboardHeader({ className }: DashboardHeaderProps) {
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <DropdownMenu>
+        {/* <DropdownMenu>
           <DropdownMenuTrigger
             render={
               <Button
@@ -156,7 +157,8 @@ export default function DashboardHeader({ className }: DashboardHeaderProps) {
               <span>{t("user.logout")}</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
-        </DropdownMenu>
+        </DropdownMenu> */}
+        <AuthMenu />
       </div>
     </header>
   )

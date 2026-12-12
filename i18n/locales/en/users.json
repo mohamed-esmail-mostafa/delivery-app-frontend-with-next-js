@@ -1,0 +1,75 @@
+
+{
+  "page": {
+    "title": "Users Management",
+    "description": "Manage users, roles and account statuses.",
+    "totalUsers": "{{count}} users"
+  },
+ 
+  "create": {
+    "title": "Create New User",
+    "description": "Enter the user details below to create a new account.",
+    "error": "Failed to create user. Please try again."
+  },
+ 
+  "roles": {
+    "user": "User",
+    "admin": "Administrator",
+    "super-admin": "Super Administrator",
+    "vendor": "Vendor"
+  },
+  "card": {
+    "emailVerification": "Email Verification",
+    "accountStatus": "Account Status",
+    "joinedAt": "Joined At"
+  },
+  "status": {
+    "verified": "Verified",
+    "unverified": "Unverified",
+    "active": "Active",
+    "banned": "Banned"
+  },
+  "empty": {
+    "title": "No Users Found",
+    "description": "There are no users to display yet. Add your first user."
+  },
+  "states": {
+    "error": "Something went wrong while loading users."
+  },
+  "edit": {
+    "title": "Edit User",
+    "description": "Update the user's account information.",
+    "passwordUpdatePlaceholder": "Leave empty to keep current password"
+  },
+  "actions": {
+    "addUser": "Add User",
+    "create": "Create User",
+    "creating": "Creating...",
+    "update": "Save Changes",
+    "saving": "Saving...",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "refresh": "Refresh Users",
+    "retry": "Try Again"
+  },
+  "form": {
+    "name": "Full Name",
+    "namePlaceholder": "Enter full name",
+    "email": "Email Address",
+    "emailPlaceholder": "name@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "Enter password",
+    "passwordUpdatePlaceholder": "Leave empty to keep current password",
+    "passwordHint": "Password must contain at least 8 characters.",
+    "optional": "Optional",
+    "role": "User Role"
+  },
+  "validation": {
+    "nameRequired": "Name is required.",
+    "emailRequired": "Email is required.",
+    "emailInvalid": "Please enter a valid email address.",
+    "passwordRequired": "Password is required.",
+    "passwordMin": "Password must contain at least 8 characters."
+  }
+ 
+}
