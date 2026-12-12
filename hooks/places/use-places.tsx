@@ -4,7 +4,7 @@
 import { api } from '@/lib/axios';
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Place } from '@/types/place';
+import { Place } from '@/types/places';
 
 export default function usePlaces() {
     const [selectedPlace, setSelectPlace] = useState<Place | null>(null);
@@ -41,7 +41,7 @@ export default function usePlaces() {
     }, [selectedPlace, isInitialized]);
 
     // Fetch places
-    const { data, isLoading, error, refetch } = useQuery({
+    const { data, isLoading, error, refetch , isError , isFetching } = useQuery({
         queryKey: ["places"],
         queryFn: () => api.get("/places").then((res) => res.data.data),
     });
@@ -54,5 +54,7 @@ export default function usePlaces() {
         selectedPlace,
         setSelectPlace,
         isInitialized,
+        isError,
+        isFetching
     };
 }

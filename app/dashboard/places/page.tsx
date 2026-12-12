@@ -1,47 +1,87 @@
-'use client'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { Dialog, DialogContent, DialogHeader } from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import PageHeader from '@/components/ui/page-header'
-import usePlaces from '@/hooks/places/use-places'
-import useStoreTypes from '@/hooks/store-types/use-store-types'
-import { api } from '@/lib/axios'
-import React, { useEffect, useState } from 'react'
 
-export default function page() {
-    const { data, isLoading, error, refetch } = usePlaces()
-    const {data:store_types , isLoading:store_types_loading}=useStoreTypes()
-    const [showDialog,setShowDialog]=useState(false)
-    console.log(store_types)
+"use client";
+
+import React, { useState } from "react";
+
+import { Button } from "@/components/ui/button";
+import PageHeader from "@/components/ui/page-header";
+
+import usePlaces from "@/hooks/places/use-places";
+import useImports from "@/hooks/use-imports";
+
+import { Place } from "@/types/places";
+
+import PlacesGrid from "@/components/dashboard/places/places-grid";
+import PlaceDialog from "@/components/dashboard/places/place-dialog";
+
+import { Plus, RefreshCw } from "lucide-react";
+import Loading from "@/components/ui/loading";
+
+export default function PlacesPage() {
+    const { data = [], isLoading, isError, refetch, isFetching } = usePlaces();
+    const { tPlaces } = useImports();
+
+    const [showDialog, setShowDialog] = useState(false);
+    const [editingPlace, setEditingPlace] = useState<Place | null>(null);
+
+    const handleCreate = () => {
+        setEditingPlace(null);
+        setShowDialog(true);
+    };
+
+    const handleEdit = (place: Place) => {
+        setEditingPlace(place);
+        setShowDialog(true);
+    };
+
     return (
-        <div>
-            <PageHeader title="places">
-                <Button onClick={()=>setShowDialog(true)}>add Place</Button>
+        <div className="space-y-6">
+            <PageHeader title={tPlaces("page.title")}>
+                <div className="flex gap-2">
+                    <Button
+                        variant="outline"
+                        size="icon"
+                        onClick={() => refetch()}
+                        disabled={isFetching}
+                    >
+                        <RefreshCw
+                            className={`size-4 ${isFetching ? "animate-spin" : ""}`}
+                        />
+                    </Button>
+
+                    <Button onClick={handleCreate}>
+                        <Plus className="size-4" />
+                        {tPlaces("actions.addPlace")}
+                    </Button>
+                </div>
             </PageHeader>
 
-            {isLoading ? (<>loading</>) : (
-                <div className='grid grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-3'>
-                    {data?.map((place:any) =>(
-                        <Card>
-                            <CardContent>
-                                {place.name}
-                            </CardContent>
-                        </Card>
-                    ))}
+            {isLoading ? (
+                <div className="py-10 text-center text-muted-foreground">
+                    {tPlaces("states.loading")}
                 </div>
+            ) : isError ? (
+                <div className="py-10 text-center space-y-3">
+                    <p className="text-destructive">
+                        {tPlaces("states.error")}
+                    </p>
+                    <Button variant="outline" onClick={() => refetch()}>
+                        {tPlaces("actions.retry")}
+                    </Button>
+                </div>
+            ) : (
+                <PlacesGrid
+                    places={data}
+                    onEdit={handleEdit}
+                />
             )}
 
-            <Dialog open={showDialog} onOpenChange={()=>setShowDialog(false)}>
-                <DialogHeader></DialogHeader>
-                <DialogContent>
-                    <div>
-                        <Label>Place Name</Label>
-                        <Input  />
-                    </div>
-                </DialogContent>
-            </Dialog>
+            <PlaceDialog
+                open={showDialog}
+                onOpenChange={setShowDialog}
+                place={editingPlace}
+                onSuccess={() => refetch()}
+            />
         </div>
-    )
+    );
 }

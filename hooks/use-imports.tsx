@@ -11,6 +11,7 @@ export default function useImports() {
   const { t: tStoreTypes } = useTranslation("storeTypes")
   const { t: tAuth } = useTranslation("auth")
   const { t: tUsers } = useTranslation("users")
+  const { t: tPlaces } = useTranslation("places")
 
   const currentLanguage = i18n.resolvedLanguage || i18n.language || "ar"
   const isArabic = currentLanguage.startsWith("ar")
@@ -26,6 +27,7 @@ export default function useImports() {
     tStoreTypes,
     tAuth,
     tUsers,
+    tPlaces,
     i18n,
     isArabic,
     setTheme,

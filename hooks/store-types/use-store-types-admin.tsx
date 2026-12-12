@@ -86,7 +86,6 @@ export type PlaceFilterValue = "all" | number
 export default function useStoreTypesAdmin() {
   const queryClient = useQueryClient()
   const { tStoreTypes, tValidations, isArabic } = useImports()
-
   const [searchQuery, setSearchQuery] = useState("")
   const [placeFilter, setPlaceFilter] = useState<PlaceFilterValue>("all")
   const [formOpen, setFormOpen] = useState(false)
@@ -124,7 +123,7 @@ export default function useStoreTypesAdmin() {
 
   const createMutation = useMutation({
     mutationFn: async (payload: CreateStoreTypePayload) => {
-      const response = await api.post("/store-types", payload)
+      const response = await api.post("/store-types/create", payload)
       return (response.data?.data ?? response.data) as StoreType
     },
     onSuccess: async (created) => {
@@ -140,6 +139,7 @@ export default function useStoreTypesAdmin() {
       setEditingStoreType(null)
     },
     onError: (error) => {
+      console.log("error Adding store type" , error)
       toast.add({
         type: "error",
         title: tStoreTypes("feedback.actionErrorTitle"),
@@ -159,7 +159,7 @@ export default function useStoreTypesAdmin() {
       id: number
       payload: UpdateStoreTypePayload
     }) => {
-      const response = await api.patch(`/store-types/${id}`, payload)
+      const response = await api.put(`/store-types/${id}`, payload)
       return (response.data?.data ?? response.data) as StoreType
     },
     onSuccess: async (updated) => {

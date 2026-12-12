@@ -3,7 +3,7 @@ import type { StoreType } from "@/types/store-type"
 import { useQuery } from "@tanstack/react-query"
 import usePlaces from "../places/use-places"
 
-export default function useStoreTypes() {
+export default function usePlaceStoreTypes() {
   const { selectedPlace } = usePlaces()
   const placeId = selectedPlace?.id
 

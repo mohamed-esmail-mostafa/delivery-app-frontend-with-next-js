@@ -1,0 +1,49 @@
+
+{
+  "page": {
+    "title": "Places Management"
+  },
+  "actions": {
+    "addPlace": "Add Place",
+    "edit": "Edit",
+    "create": "Create Place",
+    "update": "Save Changes",
+    "cancel": "Cancel",
+    "saving": "Saving...",
+    "retry": "Try Again"
+  },
+  "create": {
+    "title": "Create New Place",
+    "description": "Add a place and select the store types available there."
+  },
+  "edit": {
+    "title": "Edit Place",
+    "description": "Update the place name and its available store types."
+  },
+  "form": {
+    "name": "Place Name",
+    "namePlaceholder": "Enter place name",
+    "storeTypes": "Store Types",
+    "storeTypesDescription": "Select one or more store types available in this place.",
+    "selectedTypes": "{{count}} store types selected"
+  },
+  "validation": {
+    "nameRequired": "Place name is required.",
+    "storeTypesRequired": "Select at least one store type."
+  },
+  "card": {
+    "storeTypes": "{{count}} store types"
+  },
+  "empty": {
+    "title": "No Places Found",
+    "description": "Add your first place to get started."
+  },
+  "states": {
+    "loading": "Loading places...",
+    "loadingStoreTypes": "Loading store types...",
+    "error": "Something went wrong while loading places.",
+    "saveError": "Something went wrong. Please try again.",
+    "createSuccess": "Place created successfully.",
+    "updateSuccess": "Place updated successfully."
+  }
+}

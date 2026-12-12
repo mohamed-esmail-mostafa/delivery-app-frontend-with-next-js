@@ -33,7 +33,7 @@ import usePlaces from "@/hooks/places/use-places"
 import useStoreTypesAdmin from "@/hooks/store-types/use-store-types-admin"
 import useImports from "@/hooks/use-imports"
 import { cn } from "@/lib/utils"
-import type { Place } from "@/types/place"
+import type { Place } from "@/types/places"
 
 type ViewMode = "grid" | "table"
 
@@ -191,12 +191,12 @@ export default function StoreTypesPageContent() {
                 <Badge variant="secondary" className="h-7 px-2.5 text-xs">
                   {hasActiveFilters
                     ? tStoreTypes("page.filteredCount", {
-                        shown: filteredStoreTypes.length,
-                        total: storeTypes.length,
-                      })
+                      shown: filteredStoreTypes.length,
+                      total: storeTypes.length,
+                    })
                     : tStoreTypes("page.totalCount", {
-                        count: storeTypes.length,
-                      })}
+                      count: storeTypes.length,
+                    })}
                 </Badge>
               )}
 

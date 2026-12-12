@@ -2,7 +2,7 @@ import React from 'react'
 import { Sheet, SheetContent, SheetHeader, SheetTrigger } from '../ui/sheet'
 import usePlaces from '@/hooks/places/use-places'
 import { Button } from '../ui/button'
-import { Place } from '@/types/place'
+import { Place } from '@/types/places'
 import { Map, MapIcon, MapPin } from 'lucide-react'
 
 export default function HomeSelectPlace() {

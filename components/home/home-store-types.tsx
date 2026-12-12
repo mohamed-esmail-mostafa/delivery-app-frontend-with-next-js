@@ -1,4 +1,4 @@
-import useStoreTypes from '@/hooks/store-types/use-store-types'
+import useStoreTypes from '@/hooks/store-types/use-place-store-types'
 import useImports from '@/hooks/use-imports'
 import { Card, CardContent } from '@/components/ui/card'
 

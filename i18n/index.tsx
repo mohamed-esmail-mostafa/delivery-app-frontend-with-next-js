@@ -11,6 +11,8 @@ import enValidations from "./locales/en/validations.json"
 import enStoreTypes from "./locales/en/store-types.json"
 import enAuth from './locales/en/auth.json'
 import enUsers from './locales/en/users.json'
+import enPlaces from './locales/en/places.json'
+
 // Arabic Files
 import arDashboard from "./locales/ar/dashboard.json"
 import arHome from "./locales/ar/home.json"
@@ -20,7 +22,7 @@ import arValidations from "./locales/ar/validations.json"
 import arStoreTypes from "./locales/ar/store-types.json"
 import arAuth from './locales/en/auth.json'
 import arUsers from './locales/ar/users.json'
-
+import arPlaces from './locales/ar/places.json'
 if (!i18n.isInitialized) {
   i18n
     .use(LanguageDetector)
@@ -35,7 +37,8 @@ if (!i18n.isInitialized) {
           validations:enValidations,
           storeTypes:enStoreTypes,
           auth :enAuth,
-          users:enUsers
+          users:enUsers,
+          places:enPlaces
         },
         ar: {
           dashboard: arDashboard,
@@ -45,7 +48,8 @@ if (!i18n.isInitialized) {
           validations:arValidations,
           storeTypes:arStoreTypes,
           auth : arAuth,
-          users:arUsers
+          users:arUsers,
+          places:arPlaces
         },
       },
       supportedLngs: ["en", "ar"],
@@ -59,7 +63,8 @@ if (!i18n.isInitialized) {
         "validations",
         "storeTypes",
         "auth",
-        "users"
+        "users",
+        "places"
       ],
 
       detection: {
