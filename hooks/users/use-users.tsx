@@ -13,7 +13,7 @@ export default function useUsers() {
         queryKey: ["users"],
         queryFn: async () => {
             const res = await api.get("/users")
-            return res.data.data
+            return res.data
         },
     })
 
@@ -22,10 +22,10 @@ export default function useUsers() {
     return {
         // data, isLoading, error, refetch
         data: query.data ?? [],
-    isLoading: query.isLoading,
-    isFetching: query.isFetching,
-    isError: query.isError,
-    error: query.error,
-    refetch: query.refetch,
+        isLoading: query.isLoading,
+        isFetching: query.isFetching,
+        isError: query.isError,
+        error: query.error,
+        refetch: query.refetch,
     }
 }

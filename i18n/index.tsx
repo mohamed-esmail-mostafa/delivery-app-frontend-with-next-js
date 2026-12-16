@@ -12,7 +12,8 @@ import enStoreTypes from "./locales/en/store-types.json"
 import enAuth from './locales/en/auth.json'
 import enUsers from './locales/en/users.json'
 import enPlaces from './locales/en/places.json'
-
+import enCategories from './locales/en/categories.json'
+import enStores from './locales/en/stores.json'
 // Arabic Files
 import arDashboard from "./locales/ar/dashboard.json"
 import arHome from "./locales/ar/home.json"
@@ -23,6 +24,12 @@ import arStoreTypes from "./locales/ar/store-types.json"
 import arAuth from './locales/en/auth.json'
 import arUsers from './locales/ar/users.json'
 import arPlaces from './locales/ar/places.json'
+import arCategories from './locales/ar/categories.json'
+import arStores from './locales/ar/stores.json'
+
+
+
+
 if (!i18n.isInitialized) {
   i18n
     .use(LanguageDetector)
@@ -38,7 +45,9 @@ if (!i18n.isInitialized) {
           storeTypes:enStoreTypes,
           auth :enAuth,
           users:enUsers,
-          places:enPlaces
+          places:enPlaces,
+          categories:enCategories,
+          stores:enStores
         },
         ar: {
           dashboard: arDashboard,
@@ -49,7 +58,10 @@ if (!i18n.isInitialized) {
           storeTypes:arStoreTypes,
           auth : arAuth,
           users:arUsers,
-          places:arPlaces
+          places:arPlaces,
+          categories:arCategories,
+          stores:arStores
+
         },
       },
       supportedLngs: ["en", "ar"],
@@ -62,6 +74,7 @@ if (!i18n.isInitialized) {
         "common",
         "validations",
         "storeTypes",
+        "stores",
         "auth",
         "users",
         "places"

@@ -1,0 +1,73 @@
+{
+  "title": "Store Management",
+  "subtitle": "Manage All Stores in the Marketplace",
+  "searchPlaceholder": "Search by name, address, or phone...",
+  "clearSearch": "Clear search",
+  "totalCount": "{{count}} stores",
+  "refresh": "Refresh",
+  "errorLoading": "Failed to load stores. Please try again.",
+  "retry": "Retry",
+  "card": {
+    "noImage": "No Image",
+    "featured": "Featured",
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "actions": {
+    "assignCategories": "Categories"
+  },
+  "empty": {
+    "title": "No stores yet",
+    "description": "Get started by adding your first store to the marketplace.",
+    "searchTitle": "No matching stores",
+    "searchDescription": "Try adjusting your search terms or clear the search filter."
+  },
+  "pagination": {
+    "showing": "Showing {{from}} to {{to}} of {{total}} stores",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{current}} of {{last}}"
+  },
+  "assignCategories": {
+    "title": "Assign Categories",
+    "description": "Select the categories to assign to {{name}}.",
+    "searchPlaceholder": "Search categories...",
+    "empty": "No categories found.",
+    "selectedCount": "{{count}} categories selected",
+    "saveButton": "Save Categories",
+    "success": "Categories assigned successfully",
+    "error": "Failed to assign categories"
+  },
+  "dialog": {
+    "createTitle": "Add New Store",
+    "editTitle": "Edit Store Details",
+    "createDescription": "Enter the store details to add it to the platform.",
+    "editDescription": "Update the store details and save your changes.",
+    "fields": {
+      "name": "Store Name",
+      "place": "Area",
+      "storeType": "Store Type",
+      "address": "Store Address",
+      "phone": "Phone Number",
+      "logo": "Store Image",
+      "latitude": "Latitude",
+      "longitude": "Longitude"
+    },
+    "placePlaceholder": "Select an area",
+    "storeTypePlaceholder": "Select store type",
+    "namePlaceholder": "Example: Al Sham Restaurant",
+    "addressPlaceholder": "Enter the full address",
+    "phonePlaceholder": "01xxxxxxxxx",
+    "logoPlaceholder": "Enter store image URL",
+    "latitudePlaceholder": "30.1234",
+    "longitudePlaceholder": "30.5678",
+    "createButton": "Add Store",
+    "updateButton": "Save Changes",
+    "successCreate": "Store added successfully",
+    "successUpdate": "Store updated successfully",
+    "errorCreate": "An error occurred while adding the store",
+    "errorUpdate": "An error occurred while updating the store",
+    "required": "Required",
+    "optional": "Optional"
+  }
+}

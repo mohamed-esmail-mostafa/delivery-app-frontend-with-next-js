@@ -13,6 +13,8 @@
     "store-types": "Store Types",
     "places": "Places",
     "users":"Users",
+    "categories":"Categories",
+    "stores":"Stores",
     "groups": {
       "main": "Main",
       "management": "Management"

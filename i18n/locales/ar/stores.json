@@ -1,0 +1,73 @@
+{
+  "title": "إدارة المتاجر",
+  "subtitle": "إدارة جميع المتاجر في المنصة",
+  "searchPlaceholder": "ابحث بالاسم أو العنوان أو رقم الهاتف...",
+  "clearSearch": "مسح البحث",
+  "totalCount": "{{count}} متجر",
+  "refresh": "تحديث",
+  "errorLoading": "حدث خطأ أثناء تحميل المتاجر. يرجى المحاولة مرة أخرى.",
+  "retry": "إعادة المحاولة",
+  "card": {
+    "noImage": "لا توجد صورة",
+    "featured": "مميز",
+    "active": "نشط",
+    "inactive": "غير نشط"
+  },
+  "actions": {
+    "assignCategories": "التصنيفات"
+  },
+  "empty": {
+    "title": "لا توجد متاجر بعد",
+    "description": "ابدأ بإضافة أول متجر إلى المنصة.",
+    "searchTitle": "لا توجد متاجر مطابقة",
+    "searchDescription": "جرّب تعديل كلمات البحث أو مسح الفلتر."
+  },
+  "pagination": {
+    "showing": "عرض {{from}} إلى {{to}} من أصل {{total}} متجر",
+    "previous": "السابق",
+    "next": "التالي",
+    "pageOf": "صفحة {{current}} من {{last}}"
+  },
+  "assignCategories": {
+    "title": "تعيين التصنيفات",
+    "description": "اختر التصنيفات المراد تعيينها لمتجر {{name}}.",
+    "searchPlaceholder": "ابحث في التصنيفات...",
+    "empty": "لا توجد تصنيفات.",
+    "selectedCount": "تم اختيار {{count}} تصنيف",
+    "saveButton": "حفظ التصنيفات",
+    "success": "تم تعيين التصنيفات بنجاح",
+    "error": "حدث خطأ أثناء تعيين التصنيفات"
+  },
+  "dialog": {
+    "createTitle": "إضافة متجر جديد",
+    "editTitle": "تعديل بيانات المتجر",
+    "createDescription": "أدخل بيانات المتجر لإضافته إلى المنصة.",
+    "editDescription": "قم بتحديث بيانات المتجر ثم اضغط على حفظ التغييرات.",
+    "fields": {
+      "name": "اسم المتجر",
+      "place": "المنطقة",
+      "storeType": "نوع المتجر",
+      "address": "عنوان المتجر",
+      "phone": "رقم الهاتف",
+      "logo": "صورة المتجر",
+      "latitude": "خط العرض",
+      "longitude": "خط الطول"
+    },
+    "placePlaceholder": "اختر المنطقة",
+    "storeTypePlaceholder": "اختر نوع المتجر",
+    "namePlaceholder": "مثال: مطعم البيت الشامي",
+    "addressPlaceholder": "أدخل العنوان بالتفصيل",
+    "phonePlaceholder": "01xxxxxxxxx",
+    "logoPlaceholder": "أدخل رابط صورة المتجر",
+    "latitudePlaceholder": "30.1234",
+    "longitudePlaceholder": "30.5678",
+    "createButton": "إضافة المتجر",
+    "updateButton": "حفظ التغييرات",
+    "successCreate": "تم إضافة المتجر بنجاح",
+    "successUpdate": "تم تعديل المتجر بنجاح",
+    "errorCreate": "حدث خطأ أثناء إضافة المتجر",
+    "errorUpdate": "حدث خطأ أثناء تعديل المتجر",
+    "required": "مطلوب",
+    "optional": "اختياري"
+  }
+}

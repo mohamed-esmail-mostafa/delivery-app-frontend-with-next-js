@@ -13,6 +13,8 @@
     "store-types": "أنواع المتاجر",
     "places": "المناطق",
     "users":" المستخدمين ",
+    "categories":" الاقسام ",
+    "stores":"المتاجر",
     "groups": {
       "main": "الرئيسية",
       "management": "الإدارة"
