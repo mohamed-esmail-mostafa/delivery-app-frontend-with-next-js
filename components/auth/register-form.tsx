@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import InputError from "@/components/ui/input-error";
 import { Label } from "@/components/ui/label";
 import useImports from "@/hooks/use-imports";
+import Link from "next/link";
 
 export type RegisterValues = {
     name: string;
@@ -156,6 +157,16 @@ export default function RegisterForm({ formik }: RegisterFormProps) {
 
             <p className="text-center text-sm text-muted-foreground">
                 {tAuth("register.terms")}
+            </p>
+
+              <p className="text-center text-sm text-muted-foreground">
+                {tAuth("register.haveAccount")}{" "}
+                <Link
+                    href="/auth/login"
+                    className="font-semibold text-primary hover:underline"
+                >
+                    {tAuth("register.login")}
+                </Link>
             </p>
         </div>
     );

@@ -146,7 +146,7 @@ export default function LoginForm({ formik }: LoginFormProps) {
             <p className="text-center text-sm text-muted-foreground">
                 {tAuth("login.noAccount")}{" "}
                 <Link
-                    href="/register"
+                    href="/auth/register"
                     className="font-semibold text-primary hover:underline"
                 >
                     {tAuth("login.createAccount")}

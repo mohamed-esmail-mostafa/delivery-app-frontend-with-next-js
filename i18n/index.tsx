@@ -21,7 +21,7 @@ import arSettings from "./locales/ar/settings.json"
 import arCommon from "./locales/ar/common.json"
 import arValidations from "./locales/ar/validations.json"
 import arStoreTypes from "./locales/ar/store-types.json"
-import arAuth from './locales/en/auth.json'
+import arAuth from './locales/ar/auth.json'
 import arUsers from './locales/ar/users.json'
 import arPlaces from './locales/ar/places.json'
 import arCategories from './locales/ar/categories.json'
