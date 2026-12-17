@@ -17,10 +17,7 @@ export default function users_page() {
     const [editingUser, setEditingUser] = useState<User | null>(null)
     const {tUsers}=useImports()
     
-const handleCreate = () => {
-    setEditingUser(null)
-    setIsModalOpen(true)
-  }
+
 
   const handleEdit = (user: User) => {
     setEditingUser(user)
@@ -82,10 +79,10 @@ const handleCreate = () => {
       ) : (
         <>
           <div className="text-sm text-muted-foreground">
-            {tUsers("page.totalUsers", { count: data.length })}
+            {tUsers("page.totalUsers", { count: data.meta.total })}
           </div>
 
-          <UsersGrid users={data} onEdit={handleEdit} />
+          <UsersGrid users={data.data} onEdit={handleEdit} />
         </>
       )}
 

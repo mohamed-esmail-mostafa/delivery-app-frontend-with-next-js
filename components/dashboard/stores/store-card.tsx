@@ -4,9 +4,10 @@ import React from 'react';
 import { Store } from '@/types/store';
 import { Card, CardAction, CardContent, CardDescription, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Star, MapPin, Phone, Edit2Icon, Tags } from 'lucide-react';
+import { Star, MapPin, Phone, Edit2Icon, Tags, DotIcon, OptionIcon, EllipsisVertical, Trash2, PlusCircleIcon, PlusIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import useImports from '@/hooks/use-imports';
+import StoreActionsMenu from './store-actions-menu';
 
 interface StoreCardProps {
   store: Store;
@@ -43,6 +44,8 @@ export default function StoreCard({ store, onEdit, onAssignCategories }: StoreCa
           >
             {store.isActive ? tStores('card.active') : tStores('card.inactive')}
           </Badge>
+
+         
         </div>
 
         <CardContent className="space-y-2 p-4">
@@ -73,6 +76,7 @@ export default function StoreCard({ store, onEdit, onAssignCategories }: StoreCa
       </div>
 
       <CardAction className="flex w-full items-center gap-2 border-t p-3">
+         <StoreActionsMenu onEdit={onEdit} onAssignCategories={onAssignCategories} store={store} />
         <Button
           type="button"
           variant="outline"

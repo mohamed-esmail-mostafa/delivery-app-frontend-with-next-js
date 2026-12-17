@@ -73,7 +73,7 @@ export default function useDashboardLinks() {
         href: "/dashboard/categories",
         icon: BarChart3,
         group: "management",
-        showInBottomNav: false,
+        showInBottomNav: true,
       },
       {
         id: "stores",
@@ -89,7 +89,7 @@ export default function useDashboardLinks() {
         href: "/dashboard/settings",
         icon: Settings,
         group: "management",
-        showInBottomNav: false,
+        showInBottomNav: true,
       },
       {
         id: "users",

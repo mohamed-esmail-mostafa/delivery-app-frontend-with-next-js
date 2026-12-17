@@ -14,7 +14,9 @@
     "inactive": "غير نشط"
   },
   "actions": {
-    "assignCategories": "التصنيفات"
+    "assignCategories": "التصنيفات",
+    "add-product":" اضافة منتج ",
+    "add-bulk-products":" اضافة مجموعة منتجات "
   },
   "empty": {
     "title": "لا توجد متاجر بعد",
@@ -69,5 +71,86 @@
     "errorUpdate": "حدث خطأ أثناء تعديل المتجر",
     "required": "مطلوب",
     "optional": "اختياري"
+  },
+  "aiMenu": {
+    "title": "استيراد منيو المطعم",
+    "subtitle": "استخرج المنتجات من صورة المنيو أو الصق النص، ثم راجع الصور والخصائص واحفظها في المتجر.",
+    "addManualProduct": "إضافة منتج يدوياً",
+    "tabs": {
+      "image": "استيراد من صورة (Gemini AI)",
+      "manual": "استيراد يدوي / عبر البرومبت"
+    },
+    "upload": {
+      "dropTitle": "اسحب وأفلت صورة المنيو هنا",
+      "dropSubtitle": "أو اضغط لاختيار صورة من جهازك",
+      "formatsHint": "PNG, JPG, WEBP بحد أقصى 10 ميجابايت",
+      "invalidType": "يرجى اختيار ملف صورة صالح",
+      "tooLarge": "يجب أن يكون حجم الصورة أقل من 10 ميجابايت",
+      "replace": "تغيير الصورة",
+      "remove": "حذف",
+      "extracting": "جاري استخراج المنيو...",
+      "extractButton": "استخراج باستخدام Gemini",
+      "noProductsFound": "لم يتم العثور على منتجات في هذه الصورة",
+      "extractedSuccess": "تم استخراج {{count}} منتج",
+      "extractError": "فشل استخراج المنيو"
+    },
+    "manual": {
+      "placeholder": "الصق المنتجات هنا (منتج واحد في كل سطر):\n\nبرجر جبنة - 120\nبيتزا مارجريتا | صغير:100, وسط:140, كبير:180\nبطاطس مقلية - 50",
+      "hint": "يدعم السعر الواحد (الاسم - 120) أو الأسعار المتعددة حسب الخاصية (الاسم | صغير:100, كبير:150).",
+      "importButton": "استيراد المنتجات",
+      "emptyError": "يرجى إدخال منتج واحد على الأقل",
+      "importedSuccess": "تم استيراد {{count}} منتج للمراجعة"
+    },
+    "prompt": {
+      "title": "برومبت جاهز للنسخ",
+      "description": "انسخ هذا البرومبت إلى ChatGPT أو Gemini أو Claude مع صورة أو نص المنيو، ثم الصق النتيجة بالأسفل.",
+      "copy": "نسخ البرومبت",
+      "copied": "تم النسخ",
+      "copySuccess": "تم نسخ البرومبت إلى الحافظة",
+      "copyError": "فشل نسخ البرومبت"
+    },
+    "review": {
+      "title": "مراجعة المنتجات",
+      "count": "{{count}} منتج",
+      "bulkCategory": "تصنيف جماعي",
+      "bulkAttribute": "خاصية جماعية",
+      "applyAll": "تطبيق على الكل",
+      "appliedCategory": "تم تطبيق التصنيف على جميع المنتجات",
+      "appliedAttribute": "تم تطبيق الخاصية على جميع المنتجات المتعددة",
+      "clearAll": "مسح الكل",
+      "untitled": "منتج بدون اسم",
+      "remove": "حذف",
+      "productImage": "صورة المنتج",
+      "productName": "اسم المنتج",
+      "productNamePlaceholder": "مثال: برجر جبنة",
+      "category": "التصنيف",
+      "categoryPlaceholder": "اختر التصنيف",
+      "pricingMode": "نوع التسعير",
+      "singlePrice": "سعر واحد",
+      "multiPrice": "أسعار متعددة (حسب الخاصية)",
+      "price": "السعر",
+      "pricePlaceholder": "0.00",
+      "attribute": "الخاصية",
+      "attributePlaceholder": "اختر الخاصية (مثال: الحجم)",
+      "optionsLabel": "خيارات الخاصية والأسعار",
+      "addOption": "إضافة خيار",
+      "optionPlaceholder": "الخيار (مثال: صغير، وسط، كبير)",
+      "readyText": "جاهز لحفظ {{count}} منتج في المتجر رقم #{{id}}",
+      "saving": "جاري حفظ المنتجات...",
+      "saveAll": "حفظ جميع المنتجات ({{count}})",
+      "saveSuccess": "تم حفظ {{count}} منتج بنجاح",
+      "saveError": "حدث خطأ أثناء حفظ المنتجات. يرجى مراجعة البيانات."
+    },
+    "validation": {
+      "nameTooShort": "الاسم قصير جداً",
+      "nameRequired": "اسم المنتج مطلوب",
+      "categoryRequired": "التصنيف مطلوب",
+      "priceRequired": "السعر مطلوب",
+      "priceInvalid": "أدخل سعراً صحيحاً أكبر من أو يساوي 0",
+      "attributeRequired": "الخاصية مطلوبة",
+      "optionsMin": "يجب إضافة خيار واحد على الأقل",
+      "optionRequired": "اسم الخيار مطلوب",
+      "productsMin": "أضف منتجاً واحداً على الأقل"
+    }
   }
 }

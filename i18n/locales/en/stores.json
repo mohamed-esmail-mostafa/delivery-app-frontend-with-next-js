@@ -14,7 +14,9 @@
     "inactive": "Inactive"
   },
   "actions": {
-    "assignCategories": "Categories"
+    "assignCategories": "Categories",
+    "add-product":"Add Product",
+    "add-bulk-products":"Add Bulk Products"
   },
   "empty": {
     "title": "No stores yet",
@@ -69,5 +71,86 @@
     "errorUpdate": "An error occurred while updating the store",
     "required": "Required",
     "optional": "Optional"
+  },
+  "aiMenu": {
+    "title": "Import Restaurant Menu",
+    "subtitle": "Extract products from a menu photo or paste text, review images & attributes, then save to store.",
+    "addManualProduct": "Add Product Manually",
+    "tabs": {
+      "image": "Image Import (Gemini AI)",
+      "manual": "Manual / AI Prompt Import"
+    },
+    "upload": {
+      "dropTitle": "Drag & drop your menu image here",
+      "dropSubtitle": "or click to browse from your device",
+      "formatsHint": "PNG, JPG, WEBP up to 10MB",
+      "invalidType": "Please select a valid image file",
+      "tooLarge": "Image size must be less than 10MB",
+      "replace": "Replace Image",
+      "remove": "Remove",
+      "extracting": "Extracting Menu...",
+      "extractButton": "Extract with Gemini",
+      "noProductsFound": "No products found in this image",
+      "extractedSuccess": "Extracted {{count}} products",
+      "extractError": "Failed to extract menu"
+    },
+    "manual": {
+      "placeholder": "Paste products here (one per line):\n\nCheese Burger - 120\nMargherita Pizza | Small:100, Medium:140, Large:180\nFrench Fries - 50",
+      "hint": "Supports single price (Name - 120) or attribute variants (Name | Small:100, Large:150).",
+      "importButton": "Import Products",
+      "emptyError": "Please enter at least one valid product",
+      "importedSuccess": "Imported {{count}} products for review"
+    },
+    "prompt": {
+      "title": "Ready-to-Copy AI Prompt",
+      "description": "Copy this prompt into ChatGPT, Gemini, or Claude with your menu photo/text, then paste the output below.",
+      "copy": "Copy Prompt",
+      "copied": "Copied",
+      "copySuccess": "Prompt copied to clipboard",
+      "copyError": "Failed to copy prompt"
+    },
+    "review": {
+      "title": "Review Products",
+      "count": "{{count}} Products",
+      "bulkCategory": "Bulk Category",
+      "bulkAttribute": "Bulk Attribute",
+      "applyAll": "Apply All",
+      "appliedCategory": "Applied category to all products",
+      "appliedAttribute": "Applied attribute to all variant products",
+      "clearAll": "Clear All",
+      "untitled": "Untitled Product",
+      "remove": "Remove",
+      "productImage": "Product Image",
+      "productName": "Product Name",
+      "productNamePlaceholder": "e.g. Cheese Burger",
+      "category": "Category",
+      "categoryPlaceholder": "Select category",
+      "pricingMode": "Pricing Mode",
+      "singlePrice": "Single Price",
+      "multiPrice": "Multiple Prices (Attribute)",
+      "price": "Price",
+      "pricePlaceholder": "0.00",
+      "attribute": "Attribute",
+      "attributePlaceholder": "Select attribute (e.g. Size)",
+      "optionsLabel": "Attribute Options & Prices",
+      "addOption": "Add Option",
+      "optionPlaceholder": "Option (e.g. Small, Medium, Large)",
+      "readyText": "Ready to save {{count}} products to store #{{id}}",
+      "saving": "Saving Products...",
+      "saveAll": "Save All Products ({{count}})",
+      "saveSuccess": "Saved {{count}} products successfully",
+      "saveError": "Failed to save products. Please check your inputs."
+    },
+    "validation": {
+      "nameTooShort": "Name is too short",
+      "nameRequired": "Product name is required",
+      "categoryRequired": "Category is required",
+      "priceRequired": "Price is required",
+      "priceInvalid": "Enter a valid non-negative price",
+      "attributeRequired": "Attribute is required",
+      "optionsMin": "At least one option is required",
+      "optionRequired": "Option is required",
+      "productsMin": "Add at least one product"
+    }
   }
 }

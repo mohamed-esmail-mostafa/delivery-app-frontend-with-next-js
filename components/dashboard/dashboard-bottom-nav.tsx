@@ -5,7 +5,6 @@ import { LayoutGrid } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
 import DashboardNavLink from "@/components/dashboard/dashboard-nav-link"
-import DashboardUserCard from "@/components/dashboard/dashboard-user-card"
 import LanguageSwitcher from "@/components/ui/language-switcher"
 import { Separator } from "@/components/ui/separator"
 import {
@@ -19,6 +18,7 @@ import {
 import ThemeSwitcher from "@/components/ui/theme-switcher"
 import useDashboardLinks from "@/hooks/use-dashboard-links"
 import { cn } from "@/lib/utils"
+import AuthMenu from "../ui/auth-menu"
 
 export default function DashboardBottomNav() {
   const { t } = useTranslation("dashboard")
@@ -117,7 +117,8 @@ export default function DashboardBottomNav() {
                 <Separator />
 
                 <div className="space-y-3 rounded-2xl border border-border bg-muted/40 p-3.5">
-                  <DashboardUserCard />
+                  {/* <DashboardUserCard /> */}
+                  <AuthMenu />
 
                   <div className="grid grid-cols-2 gap-2">
                     <ThemeSwitcher

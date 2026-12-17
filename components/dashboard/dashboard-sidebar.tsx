@@ -5,11 +5,12 @@ import { useTranslation } from "react-i18next"
 
 import DashboardBrand from "@/components/dashboard/dashboard-brand"
 import DashboardNavLink from "@/components/dashboard/dashboard-nav-link"
-import DashboardUserCard from "@/components/dashboard/dashboard-user-card"
+
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import useDashboardLinks from "@/hooks/use-dashboard-links"
 import { cn } from "@/lib/utils"
+import AuthMenu from "../ui/auth-menu"
 
 interface DashboardSidebarProps {
   collapsed: boolean
@@ -109,7 +110,8 @@ export default function DashboardSidebar({
             collapsed && "flex justify-center p-2"
           )}
         >
-          <DashboardUserCard compact={collapsed} />
+         
+          <AuthMenu />
         </div>
       </div>
     </aside>
