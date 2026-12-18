@@ -77,7 +77,7 @@ export default function StoreCard({ store, onEdit, onAssignCategories }: StoreCa
 
       <CardAction className="flex w-full items-center gap-2 border-t p-3">
          <StoreActionsMenu onEdit={onEdit} onAssignCategories={onAssignCategories} store={store} />
-        <Button
+        {/* <Button
           type="button"
           variant="outline"
           size="sm"
@@ -86,7 +86,7 @@ export default function StoreCard({ store, onEdit, onAssignCategories }: StoreCa
         >
           <Edit2Icon className="me-1.5 size-3.5" />
           {tc('edit')}
-        </Button>
+        </Button> */}
         <Button
           type="button"
           variant="secondary"

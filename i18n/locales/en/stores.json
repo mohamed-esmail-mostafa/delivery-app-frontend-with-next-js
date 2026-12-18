@@ -7,6 +7,7 @@
   "refresh": "Refresh",
   "errorLoading": "Failed to load stores. Please try again.",
   "retry": "Retry",
+  "show-stores":"Show Stores",
   "card": {
     "noImage": "No Image",
     "featured": "Featured",

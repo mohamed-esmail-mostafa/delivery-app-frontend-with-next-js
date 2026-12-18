@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, type ReactNode } from "react"
@@ -16,20 +17,22 @@ export default function DashboardShell({ children }: DashboardShellProps) {
 
   return (
     <TooltipProvider>
-      <div className="flex min-h-dvh w-full bg-background text-foreground">
+      <div className="flex h-dvh w-full overflow-hidden bg-background text-foreground">
         <DashboardSidebar
           collapsed={sidebarCollapsed}
           onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
         />
 
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
           <DashboardHeader />
 
           <main
             id="dashboard-main"
-            className="min-w-0 flex-1 scroll-pb-24 px-4 py-5 pb-24 md:scroll-pb-8 md:px-6 md:py-6 md:pb-8"
+            className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain scroll-smooth px-4 py-5 pb-24 md:px-6 md:py-6 md:pb-8"
           >
-            <div className="mx-auto w-full ">{children}</div>
+            <div className="mx-auto w-full">
+              {children}
+            </div>
           </main>
         </div>
 

@@ -173,6 +173,7 @@ export function CloudinaryImageUpload({
           ? err.message
           : (labels?.uploadError ?? "Image upload failed")
       setUploadError(message)
+      console.log("Error Uploading Image: ",err);
     } finally {
       setUploadingState(false)
       if (inputRef.current) {

@@ -16,6 +16,7 @@ import StoresToolbar from './stores-toolbar';
 import StoresEmptyState from './stores-empty-state';
 import StoresLoadingSkeleton from './stores-loading-skeleton';
 import AssignCategoriesDialog from './assign-categories-dialog';
+import Link from 'next/link';
 
 export default function StoresPageContent() {
   const { tStores } = useImports();
@@ -83,10 +84,12 @@ export default function StoresPageContent() {
         title={tStores('title')}
         subtitle={tStores('subtitle')}
       >
-        <Button onClick={handleCreateClick}>
+       
+        <Link href="/dashboard/stores/create">
+         <Button >
           <Plus className="me-2 size-4" />
           {tStores('dialog.createTitle')}
-        </Button>
+        </Button></Link>
       </PageHeader>
 
       <StoresToolbar
