@@ -22,6 +22,7 @@ import useStoreTypes from '@/hooks/store-types/use-store-types';
 import PageHeader from '@/components/ui/page-header';
 import Link from 'next/link';
 import useUpdateStore from "@/hooks/stores/use-update-store";
+import { Suspense } from "react";
 
 
 export default function UpdateStorePage() {
@@ -117,7 +118,7 @@ export default function UpdateStorePage() {
     const fieldLabel = (key: string) =>
         tStores(`dialog.fields.${key}`);
     return (
-        <div>
+        <Suspense fallback={<div>Loading...</div>}>
             <PageHeader
                 icon={<StoreIcon />}
                 title={tStores("dialog.editTitle")} subtitle={tStores("dialog.editDescription")}>
@@ -392,6 +393,6 @@ export default function UpdateStorePage() {
                     </Button>
                 </div> */}
             </form>
-        </div>
+        </Suspense>
     )
 }

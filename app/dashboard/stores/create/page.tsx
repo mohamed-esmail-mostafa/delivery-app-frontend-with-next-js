@@ -145,10 +145,11 @@ export default function CreateStorePage() {
                     </Label>
 
                     <Select
+                    
                         value={formik.values.userId}
                         onValueChange={(value) => {
                             formik.setFieldValue("userId", value);
-                            formik.setFieldTouched("userId", true);
+                            // formik.setFieldTouched("userId", true);
                         }}
                     >
                         <SelectTrigger className="w-full">
@@ -183,6 +184,7 @@ export default function CreateStorePage() {
                     </Label>
 
                     <Select
+                        
                         value={formik.values.placeId}
                         onValueChange={(value) => {
                             formik.setFieldValue("placeId", value);
@@ -228,6 +230,7 @@ export default function CreateStorePage() {
                     </Label>
 
                     <Select
+                    
                         value={formik.values.storeTypeId}
                         onValueChange={(value) => {
                             formik.setFieldValue("storeTypeId", value);
