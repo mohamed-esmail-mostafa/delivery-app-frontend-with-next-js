@@ -13,6 +13,17 @@ export interface User {
   updatedAt: string
 }
 
+// export interface UsersResponse {
+//   data: User[]
+// }
+
+
 export interface UsersResponse {
-  data: User[]
+    data: User[];
+    meta: {
+        total: number;
+        page: number;
+        limit: number;
+        totalPages: number;
+    };
 }

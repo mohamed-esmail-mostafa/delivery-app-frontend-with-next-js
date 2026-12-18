@@ -19,9 +19,9 @@ import {
 import { Input } from "@/components/ui/input"
 import LanguageSwitcher from "@/components/ui/language-switcher"
 import ThemeSwitcher from "@/components/ui/theme-switcher"
-import useDashboardLinks from "@/hooks/use-dashboard-links"
+import useDashboardLinks from "@/hooks/common/use-dashboard-links"
 import { cn } from "@/lib/utils"
-import AuthMenu from "../ui/auth-menu"
+import AuthMenu from "@/components/ui/auth-menu"
 
 interface DashboardHeaderProps {
   className?: string

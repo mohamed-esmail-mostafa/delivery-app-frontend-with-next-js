@@ -17,7 +17,7 @@ export default function users_page() {
     const [editingUser, setEditingUser] = useState<User | null>(null)
     const {tUsers}=useImports()
     
-
+  
 
   const handleEdit = (user: User) => {
     setEditingUser(user)
@@ -82,7 +82,7 @@ export default function users_page() {
             {tUsers("page.totalUsers", { count: data.meta.total })}
           </div>
 
-          <UsersGrid users={data.data} onEdit={handleEdit} />
+          <UsersGrid users={data} onEdit={handleEdit} />
         </>
       )}
 

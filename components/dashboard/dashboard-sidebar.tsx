@@ -2,15 +2,13 @@
 
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react"
 import { useTranslation } from "react-i18next"
-
 import DashboardBrand from "@/components/dashboard/dashboard-brand"
 import DashboardNavLink from "@/components/dashboard/dashboard-nav-link"
-
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-import useDashboardLinks from "@/hooks/use-dashboard-links"
+import useDashboardLinks from "@/hooks/common/use-dashboard-links"
 import { cn } from "@/lib/utils"
-import AuthMenu from "../ui/auth-menu"
+import AuthMenu from "@/components/ui/auth-menu"
 
 interface DashboardSidebarProps {
   collapsed: boolean

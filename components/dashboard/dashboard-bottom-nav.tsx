@@ -16,7 +16,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import ThemeSwitcher from "@/components/ui/theme-switcher"
-import useDashboardLinks from "@/hooks/use-dashboard-links"
+import useDashboardLinks from "@/hooks/common/use-dashboard-links"
 import { cn } from "@/lib/utils"
 import AuthMenu from "../ui/auth-menu"
 

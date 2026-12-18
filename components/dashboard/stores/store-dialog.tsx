@@ -60,8 +60,8 @@ export default function StoreDialog({
     const { tPlaces, tValidations, tStores, tc, isArabic } = useImports()
     const createMutation = useCreateStore();
     const updateMutation = useUpdateStore();
-    const {data:users}=useUsers()
-  
+    const { data: users } = useUsers()
+
 
     const isEditing = !!storeEditing;
     const isSubmitting =
@@ -100,7 +100,7 @@ export default function StoreDialog({
 
         onSubmit: async (values) => {
             const payload = {
-                userId:values.userId,
+                userId: values.userId,
                 name: values.name.trim(),
                 placeId: Number(values.placeId),
                 storeTypeId: Number(values.storeTypeId),
@@ -180,7 +180,7 @@ export default function StoreDialog({
     const fieldLabel = (key: string) =>
         tStores(`dialog.fields.${key}`);
 
-    
+
 
     return (
         <Dialog
@@ -191,7 +191,7 @@ export default function StoreDialog({
         >
             <DialogContent
                 dir={isArabic ? "rtl" : "ltr"}
-                className=" overflow-y-auto"
+                className="max-h-[70dvh] overflow-y-auto overscroll-contain sm:max-w-lg"
             >
                 <DialogHeader className='mb-5 mt-5'>
                     <DialogTitle>
@@ -215,7 +215,7 @@ export default function StoreDialog({
                     onSubmit={formik.handleSubmit}
                     className="space-y-5"
                 >
-                
+
                     <div className="space-y-2">
                         <Label>
                             {fieldLabel("name")} *
@@ -266,7 +266,7 @@ export default function StoreDialog({
                             </SelectContent>
                         </Select>
 
-                      
+
                         <InputError message={formik.errors.userId} />
                     </div>
 
@@ -301,7 +301,7 @@ export default function StoreDialog({
                             </SelectContent>
                         </Select>
 
-                      
+
                         <InputError message={formik.errors.placeId} />
                     </div>
 
@@ -335,7 +335,7 @@ export default function StoreDialog({
                                 ))}
                             </SelectContent>
                         </Select>
-                        <InputError message={formik.errors.storeTypeId} /> 
+                        <InputError message={formik.errors.storeTypeId} />
                     </div>
 
                     {/* Address */}
@@ -369,9 +369,9 @@ export default function StoreDialog({
                             onBlur={formik.handleBlur}
                         />
 
-                       
+
                         <InputError message={formik.errors.phone} />
-                        
+
                     </div>
 
                     {/* Logo */}
@@ -383,7 +383,7 @@ export default function StoreDialog({
                         value={formik.values.logo}
                         onChange={(url) => formik.setFieldValue("logo", url)}
                     />
-                   
+
 
                     {/* Coordinates */}
                     {/* <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
