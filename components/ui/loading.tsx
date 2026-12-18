@@ -1,19 +1,60 @@
 
 import React from "react";
-import { Blocks } from "react-loader-spinner";
+import { LoaderCircle } from "lucide-react";
 
-export default function Loading() {
-  return (
-    <div className="fixed inset-0 z-9999 flex items-center justify-center bg-blue-950/40 backdrop-blur-sm">
-      <Blocks
-        height="clamp(45px, 10vw, 80px)"
-        width="clamp(45px, 10vw, 80px)"
-        // color="#fd4a12"
-        color="red"
-        ariaLabel="blocks-loading"
-        wrapperClass="blocks-wrapper"
-        visible={true}
-      />
-    </div>
-  );
+interface LoadingProps {
+    message?: string;
+}
+
+export default function Loading({
+    message = "Loading, please wait...",
+}: LoadingProps) {
+    return (
+        <div
+            role="status"
+            aria-live="polite"
+            aria-label={message}
+            className="
+                fixed inset-0 z-[9999]
+                flex items-center justify-center
+                bg-background/60
+                backdrop-blur-[3px]
+            "
+        >
+            <div
+                className="
+                    flex min-w-[160px] flex-col
+                    items-center justify-center gap-4
+                    rounded-2xl border border-border/60
+                    bg-card/95 px-8 py-7
+                    shadow-xl shadow-black/5
+                "
+            >
+                <div className="relative flex items-center justify-center">
+                    <div className="
+                        h-12 w-12 rounded-full
+                        border-[3px] border-primary/15
+                    " />
+
+                    <LoaderCircle
+                        className="
+                            absolute h-12 w-12
+                            animate-spin text-primary
+                        "
+                        strokeWidth={2.5}
+                    />
+                </div>
+
+                <div className="space-y-1 text-center">
+                    <p className="text-sm font-semibold text-foreground">
+                        {message}
+                    </p>
+
+                    <p className="text-xs text-muted-foreground">
+                        Please wait a moment
+                    </p>
+                </div>
+            </div>
+        </div>
+    );
 }

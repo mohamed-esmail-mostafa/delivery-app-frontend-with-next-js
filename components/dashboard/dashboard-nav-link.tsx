@@ -8,7 +8,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import type { DashboardLink } from "@/hooks/use-dashboard-links"
+import type { DashboardLink } from "@/hooks/common/use-dashboard-links"
 import { cn } from "@/lib/utils"
 
 interface DashboardNavLinkProps {
