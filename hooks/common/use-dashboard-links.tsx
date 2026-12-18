@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { useTranslation } from "react-i18next"
 import {
   BarChart3,
+  Image,
   LayoutDashboard,
   Package,
   Settings,
@@ -90,6 +91,14 @@ export default function useDashboardLinks() {
         icon: Settings,
         group: "management",
         showInBottomNav: true,
+      },
+      {
+        id: "media",
+        label: t("nav.media"),
+        href: "/dashboard/media",
+        icon: Image,
+        group: "management",
+        showInBottomNav: false,
       },
       {
         id: "users",

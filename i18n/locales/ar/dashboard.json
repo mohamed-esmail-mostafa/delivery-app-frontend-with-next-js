@@ -15,6 +15,7 @@
     "users":" المستخدمين ",
     "categories":" الاقسام ",
     "stores":"المتاجر",
+     "media":"المعرض",
     "groups": {
       "main": "الرئيسية",
       "management": "الإدارة"

@@ -1,0 +1,24 @@
+
+{
+  "title": "Media Library",
+  "description": "Manage and browse your uploaded media files.",
+  "images_count": "{{count}} images",
+  "showing_images": "Showing {{count}} images",
+  "failed_title": "Failed to load media",
+  "failed_description": "Something went wrong while loading your media files.",
+  "try_again": "Try again",
+  "no_media_title": "No media found",
+  "no_media_description": "Your uploaded images will appear here.",
+  "previous": "Previous",
+  "next": "Next",
+  "close_preview": "Close preview",
+  "image_preview": "Image preview",
+  "unknown_file": "Unknown file",
+  "file_size": "File size",
+  "dimensions": "Dimensions",
+  "format": "Format",
+  "created_at": "Uploaded on",
+  "loading": "Loading media...",
+  "empty": "No images available",
+  "page": "Page {{page}}"
+}

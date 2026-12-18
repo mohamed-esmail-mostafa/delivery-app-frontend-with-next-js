@@ -14,6 +14,7 @@ import enUsers from './locales/en/users.json'
 import enPlaces from './locales/en/places.json'
 import enCategories from './locales/en/categories.json'
 import enStores from './locales/en/stores.json'
+import enMedia from './locales/en/media.json'
 // Arabic Files
 import arDashboard from "./locales/ar/dashboard.json"
 import arHome from "./locales/ar/home.json"
@@ -26,6 +27,7 @@ import arUsers from './locales/ar/users.json'
 import arPlaces from './locales/ar/places.json'
 import arCategories from './locales/ar/categories.json'
 import arStores from './locales/ar/stores.json'
+import arMedia from './locales/ar/media.json'
 
 
 
@@ -47,7 +49,8 @@ if (!i18n.isInitialized) {
           users:enUsers,
           places:enPlaces,
           categories:enCategories,
-          stores:enStores
+          stores:enStores,
+          media:enMedia
         },
         ar: {
           dashboard: arDashboard,
@@ -60,7 +63,8 @@ if (!i18n.isInitialized) {
           users:arUsers,
           places:arPlaces,
           categories:arCategories,
-          stores:arStores
+          stores:arStores,
+          media:arMedia
 
         },
       },
@@ -77,7 +81,8 @@ if (!i18n.isInitialized) {
         "stores",
         "auth",
         "users",
-        "places"
+        "places",
+        "media"
       ],
 
       detection: {

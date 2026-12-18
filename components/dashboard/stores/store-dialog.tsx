@@ -235,7 +235,7 @@ export default function StoreDialog({
                     {/* users */}
                     <div className="space-y-2">
                         <Label>
-                            {fieldLabel("user-name")} *
+                            {fieldLabel("selectStoreOwner")} *
                         </Label>
 
                         <Select

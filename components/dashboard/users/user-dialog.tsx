@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/dialog"
 
 import { Loader2 } from "lucide-react"
+import InputError from "@/components/ui/input-error"
 
 
 interface UserDialogProps {
@@ -81,7 +82,7 @@ export default function UserDialog({
                 .required(tUsers("validation.passwordRequired")),
 
         role: Yup.string()
-            .oneOf(["user", "admin"])
+            .oneOf(["user", "admin" , "vendor"])
             .required(),
     })
 
@@ -182,12 +183,7 @@ export default function UserDialog({
                             aria-invalid={Boolean(getError("name"))}
                             disabled={formik.isSubmitting}
                         />
-
-                        {getError("name") && (
-                            <p className="text-xs text-destructive">
-                                {getError("name")}
-                            </p>
-                        )}
+                        <InputError message={formik.errors.name} />
                     </div>
 
                     {/* Email */}
@@ -208,11 +204,7 @@ export default function UserDialog({
                             disabled={formik.isSubmitting}
                         />
 
-                        {getError("email") && (
-                            <p className="text-xs text-destructive">
-                                {getError("email")}
-                            </p>
-                        )}
+                        <InputError message={formik.errors.email} />
                     </div>
 
                     {/* Password */}
@@ -242,11 +234,7 @@ export default function UserDialog({
                             disabled={formik.isSubmitting}
                         />
 
-                        {getError("password") && (
-                            <p className="text-xs text-destructive">
-                                {getError("password")}
-                            </p>
-                        )}
+                        <InputError message={formik.errors.password} />
 
                         <p className="text-xs text-muted-foreground">
                             {tUsers("form.passwordHint")}
@@ -293,11 +281,7 @@ export default function UserDialog({
                                 </SelectContent>
                             </Select>
 
-                            {formik.touched.role && formik.errors.role && (
-                                <p className="text-xs text-destructive">
-                                    {formik.errors.role}
-                                </p>
-                            )}
+                            <InputError message={formik.errors.role} />
                         </div>
 
                     {/* Server Error */}

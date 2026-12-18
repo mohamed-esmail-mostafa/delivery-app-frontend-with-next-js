@@ -1,21 +1,25 @@
 
 import React from "react";
 import { LoaderCircle } from "lucide-react";
+import useImports from "@/hooks/use-imports";
 
 interface LoadingProps {
     message?: string;
 }
 
 export default function Loading({
-    message = "Loading, please wait...",
+    message
+    
 }: LoadingProps) {
+    const {tc}=useImports()
+     const loadingMessage = message || tc("loading.message");
     return (
         <div
             role="status"
             aria-live="polite"
             aria-label={message}
             className="
-                fixed inset-0 z-[9999]
+                fixed inset-0 z-9999
                 flex items-center justify-center
                 bg-background/60
                 backdrop-blur-[3px]
@@ -23,7 +27,7 @@ export default function Loading({
         >
             <div
                 className="
-                    flex min-w-[160px] flex-col
+                    flex min-w-40 flex-col
                     items-center justify-center gap-4
                     rounded-2xl border border-border/60
                     bg-card/95 px-8 py-7
@@ -51,7 +55,7 @@ export default function Loading({
                     </p>
 
                     <p className="text-xs text-muted-foreground">
-                        Please wait a moment
+                        {tc("loading.please_wait")}
                     </p>
                 </div>
             </div>

@@ -47,6 +47,7 @@
     "editDescription": "Update the store details and save your changes.",
     "fields": {
       "name": "Store Name",
+      "selectStoreOwner":"Select Store Owner",
       "place": "Area",
       "storeType": "Store Type",
       "address": "Store Address",

@@ -56,5 +56,9 @@
       "fileTooLarge": "File exceeds the {{max}}MB size limit.",
       "uploadError": "Image upload failed",
       "sizeHint": "PNG, JPG, WEBP, SVG · {{max}}MB max"
+    },
+     "loading": {
+        "message": "Loading, please wait...",
+        "please_wait": "Please wait a moment"
     }
   }

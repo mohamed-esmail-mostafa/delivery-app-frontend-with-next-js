@@ -1,0 +1,24 @@
+
+{
+  "title": "مكتبة الوسائط",
+  "description": "إدارة واستعراض ملفات الوسائط التي قمت برفعها.",
+  "images_count": "{{count}} صورة",
+  "showing_images": "عرض {{count}} صورة",
+  "failed_title": "فشل تحميل الوسائط",
+  "failed_description": "حدث خطأ أثناء تحميل ملفات الوسائط.",
+  "try_again": "إعادة المحاولة",
+  "no_media_title": "لا توجد وسائط",
+  "no_media_description": "ستظهر الصور التي تقوم برفعها هنا.",
+  "previous": "السابق",
+  "next": "التالي",
+  "close_preview": "إغلاق المعاينة",
+  "image_preview": "معاينة الصورة",
+  "unknown_file": "ملف غير معروف",
+  "file_size": "حجم الملف",
+  "dimensions": "الأبعاد",
+  "format": "الصيغة",
+  "created_at": "تاريخ الرفع",
+  "loading": "جارٍ تحميل الوسائط...",
+  "empty": "لا توجد صور متاحة",
+  "page": "الصفحة {{page}}"
+}

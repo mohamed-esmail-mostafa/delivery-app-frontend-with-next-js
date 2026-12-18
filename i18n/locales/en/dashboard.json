@@ -15,6 +15,7 @@
     "users":"Users",
     "categories":"Categories",
     "stores":"Stores",
+    "media":"Media",
     "groups": {
       "main": "Main",
       "management": "Management"
