@@ -45,7 +45,8 @@ export default function AuthMenu() {
   const userInitial = userName.charAt(0).toUpperCase()
 
   return (
-    <DropdownMenu>
+    <div>
+      <DropdownMenu>
       <DropdownMenuTrigger
         className="
           group inline-flex h-11 items-center gap-2.5
@@ -131,7 +132,14 @@ export default function AuthMenu() {
         {/* Logout */}
         <DropdownMenuItem
           variant="destructive"
-          onSelect={() => signOut()}
+          onClick={() => {
+            signOut()
+            console.log("sign out")
+          }}
+          // onSelect={() => {
+          //   signOut()
+          //   console.log("sign out")
+          // }}
           className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2.5"
         >
           <LogOut className="size-4" />
@@ -139,5 +147,8 @@ export default function AuthMenu() {
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+
+    {/* <button onClick={() => signOut()}>fsdafsd</button> */}
+    </div>
   )
 }

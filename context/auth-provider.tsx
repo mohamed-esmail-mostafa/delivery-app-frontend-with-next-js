@@ -8,6 +8,7 @@ import {
 } from 'react';
 
 import { authClient } from '@/lib/auth-client';
+import { useRouter } from 'next/navigation';
 
 type Session = typeof authClient.$Infer.Session;
 
@@ -24,6 +25,8 @@ interface AuthContextType {
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+
+    const router = useRouter();
     const {
         data: session,
         isPending,
@@ -31,8 +34,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } = authClient.useSession();
 
 
-    const signOut = async () => {
-        await authClient.signOut();
+    // const signOut = async () => {
+    //     await authClient.signOut();
+    // };
+
+     const signOut = async () => {
+        try {
+            const result = await authClient.signOut();
+
+            if (result.error) {
+                throw new Error(
+                    result.error.message || 'Failed to sign out'
+                );
+            }
+
+            await refetch();
+
+            router.replace('/auth/login');
+            router.refresh();
+
+        } catch (error) {
+            console.error('Sign out error:', error);
+            throw error;
+        }
     };
 
 
