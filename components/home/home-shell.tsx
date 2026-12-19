@@ -52,24 +52,8 @@ export default function HomeShell() {
       <main className="mx-auto w-full max-w-7xl scroll-pb-24 space-y-8 px-4 py-6 pb-24 md:scroll-pb-10 md:px-6 md:py-8 md:pb-12">
         <HomeSearchSection />
         <HomeStoreTypes />
-
-        <HomeBannersSection
-          banners={banners}
-          onSelectCategory={(categoryId) => {
-            setSelectedCategory(categoryId)
-            const reducedMotion = window.matchMedia(
-              "(prefers-reduced-motion: reduce)"
-            ).matches
-            document.getElementById("popular")?.scrollIntoView({
-              behavior: reducedMotion ? "auto" : "smooth",
-              block: "start",
-            })
-          }}
-        />
-
-        <HomeCategoriesSection
-          
-        />
+        <HomeBannersSection />
+        <HomeCategoriesSection />
 
         <HomePopularProducts
           products={products}

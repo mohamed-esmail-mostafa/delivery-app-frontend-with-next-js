@@ -175,47 +175,43 @@ export default function HomeBannersSection() {
     <section  dir={isArabic ? "rtl" : "ltr"}
       className="container mx-auto px-4">
 
-      <Carousel
-        opts={{
-          align: "start",
-          loop: true,
-        }}
-        plugins={[
-        Autoplay({
-          delay: 2000,
-        }),
-      ]}
-        
-        >
-        <CarouselContent>
-          {data?.map((banner: Banner) => (
-              <CarouselItem key={banner.id} className="pl-0">
-                <BannerSlide
-                  banner={banner}
-                  isArabic={isArabic}
-                  cta={t("banners.shop_now")}
-                />
-              </CarouselItem>
-            ))}
-        </CarouselContent>
-        {data && data?.length > 1 && (
-            <>
-              <CarouselPrevious
-                className={`absolute top-1/2 z-20 size-10 -translate-y-1/2 border-white/20 bg-black/30 text-white backdrop-blur-md hover:bg-black/50 hover:text-white ${
-                  isArabic ? "right-4 left-auto" : "left-4"
-                }`}
-              />
+     <Carousel
+  opts={{
+    align: "start",
+    loop: true,
+    direction: isArabic ? "rtl" : "ltr",
+  }}
+  plugins={data && data.length > 1 ? [autoplay] : []}
+  className="w-full"
+>
+  <CarouselContent className=" p-5">
+    {data?.filter((banner: Banner) => banner.isPublished).map((banner: Banner) => (
+      <CarouselItem key={banner.id} className="basis-full pl-0 mx-2">
+        <BannerSlide
+          banner={banner}
+          isArabic={isArabic}
+          cta={t("banners.shop_now")}
+        />
+      </CarouselItem>
+    ))}
+  </CarouselContent>
 
-              <CarouselNext
-                className={`absolute top-1/2 z-20 size-10 -translate-y-1/2 border-white/20 bg-black/30 text-white backdrop-blur-md hover:bg-black/50 hover:text-white ${
-                  isArabic ? "left-4 right-auto" : "right-4"
-                }`}
-              />
-            </>
-          )}
-        {/* <CarouselPrevious />
-        <CarouselNext /> */}
-      </Carousel>
+  {data && data.filter((banner: Banner) => banner.isPublished).length > 1 && (
+    <>
+      <CarouselPrevious
+        className={`absolute top-1/2 z-20 size-10 -translate-y-1/2 border-white/20 bg-black/30 text-white backdrop-blur-md hover:bg-black/50 hover:text-white ${
+          isArabic ? "right-4 left-auto" : "left-4"
+        }`}
+      />
+
+      <CarouselNext
+        className={`absolute top-1/2 z-20 size-10 -translate-y-1/2 border-white/20 bg-black/30 text-white backdrop-blur-md hover:bg-black/50 hover:text-white ${
+          isArabic ? "left-4 right-auto" : "right-4"
+        }`}
+      />
+    </>
+  )}
+</Carousel>
     </section>
   );
 }

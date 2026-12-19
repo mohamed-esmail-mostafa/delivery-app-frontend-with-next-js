@@ -21,34 +21,6 @@
     "emptyTitle": "No matching items",
     "emptyDescription": "Try another keyword or switch to a different category."
   },
-  "banners": {
-    "regionLabel": "Featured promotions",
-    "previous": "Previous banner",
-    "next": "Next banner",
-    "chooseSlide": "Choose promotion",
-    "slideLabel": "Banner {{current}} of {{total}}",
-    "cta": "Order now",
-    "items": {
-      "freeDelivery": {
-        "badge": "Limited Offer",
-        "title": "Zero delivery fee on your first 3 orders",
-        "description": "Use code SWIFT3 at checkout on orders over $15.",
-        "cta": "Claim offer"
-      },
-      "express": {
-        "badge": "Express Hub",
-        "title": "Groceries & daily essentials in 18 minutes",
-        "description": "Fresh bakery, coffee beans, and cold drinks dispatched nearby.",
-        "cta": "Shop express"
-      },
-      "combos": {
-        "badge": "Chef Picks",
-        "title": "25% off signature family meal combos",
-        "description": "Curated platters made fresh to order for lunch and dinner.",
-        "cta": "Explore combos"
-      }
-    }
-  },
   "categories": {
     "title": "Categories",
     "subtitle": "Browse by craving or store type",
@@ -137,5 +109,11 @@
     "menuTitle": "Quick Menu",
     "menuDescription": "Jump to sections, open your bag, or adjust display preferences.",
     "openBag": "Open delivery bag"
+  },
+  "banners": {
+    "error_title": "Unable to load banners",
+    "error_description": "Something went wrong while loading banners. Please try again.",
+    "retry": "Try again",
+    "shop_now": "Order now"
   }
 }
