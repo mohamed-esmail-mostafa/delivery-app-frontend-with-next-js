@@ -1,252 +1,224 @@
-"use client"
+"use client";
+import Autoplay from "embla-carousel-autoplay"
 
-import { useCallback, useEffect, useRef, useState } from "react"
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
-import { useTranslation } from "react-i18next"
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpLeft,
+  ChevronLeft,
+  ChevronRight,
+  LoaderCircle,
+  RefreshCw,
+} from "lucide-react";
+import { useTranslation } from "react-i18next";
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import type {
-  BannerItem,
-  DeliveryCategoryId,
-} from "@/hooks/use-delivery-catalog"
-import { cn } from "@/lib/utils"
+import useBanners from "@/hooks/banners/use-banners";
+import { Button } from "@/components/ui/button";
+import { Banner } from "@/types/banner";
+import { Skeleton } from "../ui/skeleton";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
+import { useMemo } from "react";
+import useImports from "@/hooks/use-imports";
 
-interface HomeBannersSectionProps {
-  banners: BannerItem[]
-  onSelectCategory: (categoryId: DeliveryCategoryId) => void
+
+
+
+interface BannerSlideProps {
+  banner: Banner;
+  isArabic: boolean;
+  cta: string;
 }
 
-export default function HomeBannersSection({
-  banners,
-  onSelectCategory,
-}: HomeBannersSectionProps) {
-  const { t } = useTranslation("home")
-  const trackRef = useRef<HTMLDivElement>(null)
-  const slideRefs = useRef<Array<HTMLElement | null>>([])
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [announcement, setAnnouncement] = useState("")
 
-  useEffect(() => {
-    const track = trackRef.current
-    if (!track) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const index = Number(
-              (entry.target as HTMLElement).dataset.slideIndex
-            )
-            if (!Number.isNaN(index)) {
-              setActiveIndex(index)
-            }
-          }
-        }
-      },
-      { root: track, threshold: 0.65 }
-    )
-
-    for (const slide of slideRefs.current) {
-      if (slide) observer.observe(slide)
-    }
-
-    return () => observer.disconnect()
-  }, [banners.length])
-
-  const scrollToSlide = useCallback(
-    (index: number) => {
-      const track = trackRef.current
-      const wrappedIndex = (index + banners.length) % banners.length
-      const slide = slideRefs.current[wrappedIndex]
-      if (!track || !slide) return
-
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches
-
-      track.scrollTo({
-        left: slide.offsetLeft - track.offsetLeft,
-        behavior: reducedMotion ? "auto" : "smooth",
-      })
-
-      setActiveIndex(wrappedIndex)
-      setAnnouncement(
-        t("banners.slideLabel", {
-          current: wrappedIndex + 1,
-          total: banners.length,
-        })
-      )
-    },
-    [banners.length, t]
-  )
-
+function BannerSlide({
+  banner,
+  isArabic,
+  cta,
+}: BannerSlideProps) {
   return (
-    <section
-      aria-roledescription="carousel"
-      aria-label={t("banners.regionLabel")}
-      className="space-y-3"
-    >
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-base font-semibold tracking-tight text-foreground sm:text-lg">
-          {t("banners.regionLabel")}
+    <div className="relative isolate flex min-h-[320px] w-full items-center overflow-hidden rounded-3xl bg-muted sm:min-h-[400px] lg:min-h-[480px]">
+
+      {/* Background image */}
+      <img
+        src={banner.image}
+        alt={banner.title}
+        className="absolute inset-0 -z-20 size-full object-cover"
+        loading="lazy"
+      />
+
+      {/* Dark overlay */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/45 to-transparent rtl:bg-gradient-to-l" />
+
+      {/* Content */}
+      <div
+        className={`relative z-10 w-full max-w-2xl space-y-5 px-8 py-12 text-white sm:px-14 lg:px-20 ${
+          isArabic ? "text-right" : "text-left"
+        }`}
+      >
+        <div className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-medium text-white backdrop-blur-md">
+          {banner.slug.replaceAll("-", " ")}
+        </div>
+
+        <h2 className="max-w-xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-6xl">
+          {banner.title}
         </h2>
 
-        <div className="flex items-center gap-1.5 lg:hidden">
-          <Button
-            type="button"
-            variant="outline"
-            size="icon-sm"
-            onClick={() => scrollToSlide(activeIndex - 1)}
-            aria-label={t("banners.previous")}
-            className="size-8 touch-manipulation rounded-full hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+        <p className="max-w-lg text-sm leading-7 text-white/85 sm:text-base lg:text-lg">
+          {banner.content}
+        </p>
+
+        <Button
+          
+          size="lg"
+          className="h-12 gap-3 rounded-xl px-7 font-semibold shadow-lg"
+        >
+          <a
+            href={banner.link}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <ChevronLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
-          </Button>
+            {cta}
+            {isArabic ? (
+              <ArrowLeft className="size-4" />
+            ) : (
+              <ArrowRight className="size-4" />
+            )}
+          </a>
+        </Button>
+      </div>
+
+      {/* Bottom decoration */}
+      <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+    </div>
+  );
+}
+
+
+export default function HomeBannersSection() {
+  const { t, i18n } = useTranslation("home");
+  const {isArabic}=useImports()
+
+  const {
+    data,
+    isError,
+    isLoading,
+    isFetching,
+    refetch,
+  } = useBanners();
+
+
+
+
+ const autoplay = useMemo(
+    () =>
+      Autoplay({
+        delay: 4500,
+        stopOnInteraction: false,
+        stopOnMouseEnter: true,
+      }),
+    []
+  );
+
+
+  // Loading state
+  if (isLoading) {
+    return (
+       <section className="container mx-auto px-4">
+        <Skeleton className="h-[320px] w-full rounded-3xl sm:h-[400px] lg:h-[480px]" />
+      </section>
+    );
+  }
+
+  // Error state
+  if (isError) {
+    return (
+      <section className="container mx-auto px-4">
+        <div className="flex min-h-[260px] flex-col items-center justify-center gap-4 rounded-2xl border border-dashed bg-muted/30 px-6 text-center">
+          <div className="flex size-14 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+            <RefreshCw className="size-6" />
+          </div>
+
+          <div className="space-y-1">
+            <h3 className="font-semibold">
+              {t("banners.error_title")}
+            </h3>
+            <p className="max-w-md text-sm text-muted-foreground">
+              {t("banners.error_description")}
+            </p>
+          </div>
+
           <Button
-            type="button"
+            onClick={() => refetch()}
+            disabled={isFetching}
             variant="outline"
-            size="icon-sm"
-            onClick={() => scrollToSlide(activeIndex + 1)}
-            aria-label={t("banners.next")}
-            className="size-8 touch-manipulation rounded-full hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+            className="gap-2"
           >
-            <ChevronRight
-              className="size-4 rtl:rotate-180"
-              aria-hidden="true"
+            <RefreshCw
+              className={`size-4 ${isFetching ? "animate-spin" : ""}`}
             />
+            {t("banners.retry")}
           </Button>
         </div>
-      </div>
+      </section>
+    );
+  }
 
-      <div
-        ref={trackRef}
-        tabIndex={0}
-        role="group"
-        aria-label={t("banners.regionLabel")}
-        className="flex touch-manipulation snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto overscroll-x-contain pb-1 [&::-webkit-scrollbar]:hidden"
-      >
-        {banners.map((banner, index) => {
-          const Icon = banner.icon
-          const isEmphasized = Boolean(banner.emphasized)
 
-          return (
-            <article
-              key={banner.id}
-              ref={(el) => {
-                slideRefs.current[index] = el
-              }}
-              data-slide-index={index}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={t("banners.slideLabel", {
-                current: index + 1,
-                total: banners.length,
-              })}
-              className={cn(
-                "relative flex shrink-0 basis-[88%] snap-start flex-col justify-between gap-4 overflow-hidden rounded-2xl border p-5 transition-colors sm:basis-[62%] lg:basis-[calc(33.333%-0.67rem)]",
-                isEmphasized
-                  ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                  : "border-primary/20 bg-card text-foreground"
-              )}
-            >
-              <div
-                aria-hidden="true"
-                className={cn(
-                  "pointer-events-none absolute -end-6 -bottom-6 flex size-28 items-center justify-center rounded-full",
-                  isEmphasized
-                    ? "bg-primary-foreground/10 text-primary-foreground/20"
-                    : "bg-primary/8 text-primary/15"
-                )}
-              >
-                <Icon className="size-14" />
-              </div>
 
-              <div className="relative space-y-2.5">
-                <Badge
-                  variant={isEmphasized ? "secondary" : "default"}
-                  className={cn(
-                    "w-fit rounded-full px-2.5 py-0.5 text-[11px] font-semibold",
-                    isEmphasized &&
-                      "bg-primary-foreground/15 text-primary-foreground"
-                  )}
-                >
-                  {banner.badge}
-                </Badge>
+  return (
+    <section  dir={isArabic ? "rtl" : "ltr"}
+      className="container mx-auto px-4">
 
-                <h3 className="text-base leading-snug font-semibold text-balance sm:text-lg">
-                  {banner.title}
-                </h3>
-
-                <p
-                  className={cn(
-                    "text-xs leading-relaxed text-pretty sm:text-sm",
-                    isEmphasized
-                      ? "text-primary-foreground/85"
-                      : "text-muted-foreground"
-                  )}
-                >
-                  {banner.description}
-                </p>
-              </div>
-
-              <div className="relative pt-1">
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={isEmphasized ? "secondary" : "outline"}
-                  onClick={() => onSelectCategory(banner.targetCategory)}
-                  className={cn(
-                    "h-9 gap-1.5 rounded-xl font-medium",
-                    isEmphasized
-                      ? "bg-primary-foreground text-primary hover:bg-primary-foreground/90"
-                      : "border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground"
-                  )}
-                >
-                  <span>{banner.cta}</span>
-                  <ArrowRight
-                    className="size-3.5 rtl:rotate-180"
-                    aria-hidden="true"
-                  />
-                </Button>
-              </div>
-            </article>
-          )
-        })}
-      </div>
-
-      <p className="sr-only" role="status" aria-live="polite">
-        {announcement}
-      </p>
-
-      <nav
-        aria-label={t("banners.chooseSlide")}
-        className="flex items-center justify-center gap-1.5 lg:hidden"
-      >
-        {banners.map((banner, index) => {
-          const isCurrent = activeIndex === index
-          return (
-            <button
-              key={banner.id}
-              type="button"
-              onClick={() => scrollToSlide(index)}
-              aria-current={isCurrent ? "true" : undefined}
-              aria-label={t("banners.slideLabel", {
-                current: index + 1,
-                total: banners.length,
-              })}
-              className="relative flex min-h-6 min-w-6 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
-            >
-              <span
-                className={cn(
-                  "block h-2 rounded-full transition-all",
-                  isCurrent ? "w-6 bg-primary" : "w-2 bg-primary/25"
-                )}
+      <Carousel
+        opts={{
+          align: "start",
+          loop: true,
+        }}
+        plugins={[
+        Autoplay({
+          delay: 2000,
+        }),
+      ]}
+        
+        >
+        <CarouselContent>
+          {data?.map((banner: Banner) => (
+              <CarouselItem key={banner.id} className="pl-0">
+                <BannerSlide
+                  banner={banner}
+                  isArabic={isArabic}
+                  cta={t("banners.shop_now")}
+                />
+              </CarouselItem>
+            ))}
+        </CarouselContent>
+        {data && data?.length > 1 && (
+            <>
+              <CarouselPrevious
+                className={`absolute top-1/2 z-20 size-10 -translate-y-1/2 border-white/20 bg-black/30 text-white backdrop-blur-md hover:bg-black/50 hover:text-white ${
+                  isArabic ? "right-4 left-auto" : "left-4"
+                }`}
               />
-            </button>
-          )
-        })}
-      </nav>
+
+              <CarouselNext
+                className={`absolute top-1/2 z-20 size-10 -translate-y-1/2 border-white/20 bg-black/30 text-white backdrop-blur-md hover:bg-black/50 hover:text-white ${
+                  isArabic ? "left-4 right-auto" : "right-4"
+                }`}
+              />
+            </>
+          )}
+        {/* <CarouselPrevious />
+        <CarouselNext /> */}
+      </Carousel>
     </section>
-  )
+  );
 }
+
+
+
