@@ -50,16 +50,7 @@ export default function HomeShell() {
       />
 
       <main className="mx-auto w-full max-w-7xl scroll-pb-24 space-y-8 px-4 py-6 pb-24 md:scroll-pb-10 md:px-6 md:py-8 md:pb-12">
-        <HomeSearchSection
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          fastDeliveryOnly={fastDeliveryOnly}
-          onToggleFastDelivery={() => setFastDeliveryOnly((prev) => !prev)}
-          resultsCount={products.length}
-          hasActiveFilters={hasActiveFilters}
-          onResetFilters={resetFilters}
-        />
-
+        <HomeSearchSection />
         <HomeStoreTypes />
 
         <HomeBannersSection
@@ -77,9 +68,7 @@ export default function HomeShell() {
         />
 
         <HomeCategoriesSection
-          categories={categories}
-          selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
+          
         />
 
         <HomePopularProducts

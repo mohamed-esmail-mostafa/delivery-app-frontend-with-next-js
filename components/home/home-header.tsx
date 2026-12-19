@@ -41,7 +41,7 @@ export default function HomeHeader({
             </span>
           </Link>
 
-          <div className="flex min-w-0 items-center gap-2 rounded-xl border border-border bg-muted/40 px-3 py-1.5">
+          {/* <div className="flex min-w-0 items-center gap-2 rounded-xl border border-border bg-muted/40 px-3 py-1.5">
             <MapPin
               className="size-3.5 shrink-0 text-primary"
               aria-hidden="true"
@@ -54,7 +54,7 @@ export default function HomeHeader({
                 {t("header.address")}
               </p>
             </div>
-          </div>
+          </div> */}
           <HomeSelectPlace />
 
           
@@ -63,21 +63,21 @@ export default function HomeHeader({
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <AuthMenu />
 
-          <LanguageSwitcher
+          {/* <LanguageSwitcher
             variant="outline"
             size="sm"
             compact
             showIcon
             className="h-8 rounded-lg border-border/80 px-2.5 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
-          />
+          /> */}
 
-          <ThemeSwitcher
+          {/* <ThemeSwitcher
             variant="outline"
             size="icon-sm"
             className="size-8 rounded-lg border-border/80 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
-          />
+          /> */}
 
-          <Button
+          {/* <Button
             type="button"
             variant={totalItems > 0 ? "default" : "outline"}
             size="sm"
@@ -95,7 +95,7 @@ export default function HomeHeader({
                 {totalItems}
               </Badge>
             )}
-          </Button>
+          </Button> */}
         </div>
       </div>
     </header>

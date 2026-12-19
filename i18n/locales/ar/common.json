@@ -47,6 +47,7 @@
   "clear_filters": " مسح الفلاتر ",
   "delete-title":" مسح هذا العنصر ",
   "delete-description":" هل انت متآكد من مسح هذا العنصر ؟   ",
+   "search":" بحث ",
   "imagePicker": {
     "uploading": "جاري رفع الصورة...",
     "dragAndDrop": "اسحب وأفلت الصورة أو اضغط للرفع",
