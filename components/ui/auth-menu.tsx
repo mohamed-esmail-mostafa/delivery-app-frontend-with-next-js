@@ -105,7 +105,7 @@ export default function AuthMenu() {
           <DropdownMenuLabel className="px-2 text-xs font-medium text-muted-foreground">
             {tAuth("menu.myAccount")}
           </DropdownMenuLabel>
-
+{/* 
 {user?.role === "admin" ?  <DropdownMenuItem >
             <Link
               href="/dashbord"
@@ -114,7 +114,7 @@ export default function AuthMenu() {
               <UserRound className="size-4 text-muted-foreground" />
               <span>{tAuth("menu.dashboard")}</span>
             </Link>
-          </DropdownMenuItem>:null }
+          </DropdownMenuItem>:null } */}
           <DropdownMenuItem >
             <Link
               href="/profile"
