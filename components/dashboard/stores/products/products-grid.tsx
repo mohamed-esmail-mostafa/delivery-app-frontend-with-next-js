@@ -13,7 +13,6 @@ interface ProductsGridProps {
   meta?: ProductMeta;
   page: number;
   onPageChange: (page: number) => void;
-  onEdit: (product: Product) => void;
 }
 
 export default function ProductsGrid({
@@ -22,7 +21,7 @@ export default function ProductsGrid({
   meta,
   page,
   onPageChange,
-  onEdit,
+ 
 }: ProductsGridProps) {
   const { tStores } = useImports();
 
@@ -34,7 +33,7 @@ export default function ProductsGrid({
             key={product.id}
             product={product}
             storeId={storeId}
-            onEdit={onEdit}
+            
           />
         ))}
       </div>

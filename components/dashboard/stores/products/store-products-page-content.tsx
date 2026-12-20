@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { AlertCircle, Package, Plus, RefreshCw, Search, X } from 'lucide-react';
 import PageHeader from '@/components/ui/page-header';
@@ -8,12 +9,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import useImports from '@/hooks/use-imports';
-import useStoreCategories from '@/hooks/stores/use-store-categories';
-import useAttributes from '@/hooks/attributes/use-attributes';
 import useStoreProducts from '@/hooks/products/use-store-products';
-import { Product, StoreAttribute } from '@/types/product';
 import ProductsGrid from './products-grid';
-import ProductFormDialog from './product-form-dialog';
 
 export default function StoreProductsPageContent() {
   const { id } = useParams<{ id: string }>();
@@ -22,14 +19,6 @@ export default function StoreProductsPageContent() {
 
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [productEditing, setProductEditing] = useState<Product | null>(null);
-
-  const { data: categories = [] } = useStoreCategories(storeId);
-  const { data: attributesRaw = [] } = useAttributes();
-  const attributes: StoreAttribute[] = Array.isArray(attributesRaw)
-    ? attributesRaw
-    : (attributesRaw?.data ?? []);
 
   const {
     data: productsResponse,
@@ -47,23 +36,6 @@ export default function StoreProductsPageContent() {
     setPage(1);
   };
 
-  const handleCreateClick = () => {
-    setProductEditing(null);
-    setDialogOpen(true);
-  };
-
-  const handleEditProduct = (product: Product) => {
-    setProductEditing(product);
-    setDialogOpen(true);
-  };
-
-  const handleDialogOpenChange = (open: boolean) => {
-    setDialogOpen(open);
-    if (!open) {
-      setProductEditing(null);
-    }
-  };
-
   return (
     <div className="space-y-6">
       <PageHeader
@@ -71,10 +43,12 @@ export default function StoreProductsPageContent() {
         title={tStores('products.title')}
         subtitle={tStores('products.subtitle')}
       >
-        <Button onClick={handleCreateClick}>
-          <Plus className="me-2 size-4" />
-          {tStores('products.addProduct')}
-        </Button>
+        <Link href={`/dashboard/stores/products/create/${storeId}`}>
+          <Button>
+            <Plus className="me-2 size-4" />
+            {tStores('products.addProduct')}
+          </Button>
+        </Link>
       </PageHeader>
 
       {/* Toolbar */}
@@ -167,10 +141,12 @@ export default function StoreProductsPageContent() {
                 {tStores('products.clearSearch')}
               </Button>
             ) : (
-              <Button type="button" onClick={handleCreateClick}>
-                <Plus className="me-2 size-4" />
-                {tStores('products.addProduct')}
-              </Button>
+              <Link href={`/dashboard/stores/products/create/${storeId}`}>
+                <Button type="button">
+                  <Plus className="me-2 size-4" />
+                  {tStores('products.addProduct')}
+                </Button>
+              </Link>
             )}
           </div>
         </div>
@@ -181,18 +157,8 @@ export default function StoreProductsPageContent() {
           meta={meta}
           page={page}
           onPageChange={setPage}
-          onEdit={handleEditProduct}
         />
       )}
-
-      <ProductFormDialog
-        open={dialogOpen}
-        onOpenChange={handleDialogOpenChange}
-        storeId={storeId}
-        categories={categories}
-        attributes={attributes}
-        productEditing={productEditing}
-      />
     </div>
   );
 }

@@ -31,6 +31,8 @@ import useCreateProduct from '@/hooks/products/use-create-product';
 import useUpdateProduct from '@/hooks/products/use-update-product';
 import { Category } from '@/types/category';
 import { Product, ProductAttributeDto, StoreAttribute } from '@/types/product';
+import { api } from '@/lib/axios';
+import axios from 'axios';
 
 interface AttributeValueForm {
   value: string;
@@ -157,14 +159,18 @@ export default function ProductFormDialog({
             type: 'success',
           });
         } else {
-          await createMutation.mutateAsync(payload);
+          console.log("playload from prodcut-form-dialog.tsx" ,payload)
+          // await createMutation.mutateAsync(payload);
+          // await api.post("/products" , payload)
+          await axios.post(`http://localhost:3000/products`, payload);
           toast.add({
             title: tStores('products.dialog.successCreate'),
             type: 'success',
           });
         }
         onOpenChange(false);
-      } catch {
+      } catch (error){
+        console.log("Error" ,error)
         toast.add({
           title: isEditing
             ? tStores('products.dialog.errorUpdate')
@@ -257,7 +263,8 @@ export default function ProductFormDialog({
                 variant="square"
                 folder="products"
                 value={formik.values.image}
-                onChange={(url) => formik.setFieldValue('image', url)}
+                // onChange={(url) => formik.setFieldValue('image', url)}
+                onChange={(image) => formik.setFieldValue('image', image?.url ?? '')}
               />
             </div>
 

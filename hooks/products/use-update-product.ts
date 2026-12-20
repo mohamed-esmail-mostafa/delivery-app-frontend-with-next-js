@@ -17,6 +17,9 @@ export default function useUpdateProduct(storeId: number) {
       queryClient.invalidateQueries({
         queryKey: ['products'],
       });
+      queryClient.invalidateQueries({
+        queryKey: ['product'],
+      });
     },
   });
 }

@@ -9,14 +9,15 @@ import { toast } from '@/components/ui/toast';
 import useImports from '@/hooks/use-imports';
 import useToggleProductStatus, { ProductToggleField } from '@/hooks/products/use-toggle-product-status';
 import { Product } from '@/types/product';
+import Link from 'next/link';
 
 interface ProductCardProps {
   product: Product;
   storeId: number;
-  onEdit: (product: Product) => void;
+
 }
 
-export default function ProductCard({ product, storeId, onEdit }: ProductCardProps) {
+export default function ProductCard({ product, storeId }: ProductCardProps) {
   const { tStores } = useImports();
   const toggleMutation = useToggleProductStatus(storeId);
 
@@ -158,16 +159,20 @@ export default function ProductCard({ product, storeId, onEdit }: ProductCardPro
           </Button>
         </div>
 
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="w-full"
-          onClick={() => onEdit(product)}
-        >
-          <Edit2Icon className="me-1.5 size-3.5" />
-          {tStores('products.card.edit')}
-        </Button>
+        <Link href={`/dashboard/stores/products/update/${product?.slug}`}>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="w-full"
+          // onClick={() => onEdit(product)}
+          >
+            <Edit2Icon className="me-1.5 size-3.5" />
+            {tStores('products.card.edit')}
+          </Button>
+
+        </Link>
       </CardAction>
     </Card>
   );

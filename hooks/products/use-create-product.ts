@@ -1,6 +1,7 @@
 import { api } from '@/lib/axios';
 import { CreateProductPayload, Product } from '@/types/product';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { AxiosError } from 'axios';
 
 export default function useCreateProduct() {
   const queryClient = useQueryClient();
@@ -17,6 +18,9 @@ export default function useCreateProduct() {
       queryClient.invalidateQueries({
         queryKey: ['products'],
       });
+    },
+    onError: (error: AxiosError<{ message?: string | string[] }>) => {
+      console.error('Create product error:', error.response?.status, error.response?.data ?? error.message);
     },
   });
 }

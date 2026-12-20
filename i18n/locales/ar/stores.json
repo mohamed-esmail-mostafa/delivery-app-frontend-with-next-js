@@ -226,6 +226,12 @@
       "priceInvalid": "أدخل سعراً صحيحاً أكبر من أو يساوي 0",
       "attributeRequired": "الخاصية مطلوبة",
       "valueRequired": "اسم الخيار مطلوب"
+    },
+    "form": {
+      "onSale": "يوجد خصم",
+      "salePrice": "سعر الخصم",
+      "backToProducts": "العودة للمنتجات",
+      "loadProductError": "تعذر تحميل بيانات المنتج."
     }
   }
 }

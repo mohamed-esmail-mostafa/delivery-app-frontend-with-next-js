@@ -28,7 +28,11 @@ export interface Product {
   slug: string;
   description?: string | null;
   price?: number | null;
+  on_sale?: boolean;
+  sale_price?: number | null;
+  product_type?: string | null;
   image?: string | null;
+  image_id?: string | null;
   isActive: boolean;
   isFeatured: boolean;
   isAvailable: boolean;
@@ -76,7 +80,14 @@ export interface CreateProductPayload {
   name: string;
   description?: string;
   price?: number;
+  on_sale?: boolean;
+  sale_price?: number;
+  product_type?: string;
+  isActive?: boolean;
+  isFeatured?: boolean;
+  isAvailable?: boolean;
   image?: string;
+  image_id?: string;
   attributes?: ProductAttributeDto[];
 }
 

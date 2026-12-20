@@ -226,6 +226,12 @@
       "priceInvalid": "Enter a valid non-negative price",
       "attributeRequired": "Attribute is required",
       "valueRequired": "Option value is required"
+    },
+    "form": {
+      "onSale": "On Sale",
+      "salePrice": "Sale Price",
+      "backToProducts": "Back to Products",
+      "loadProductError": "Failed to load product details."
     }
   }
 }

@@ -11,7 +11,7 @@ export const api = axios.create({
         'Content-Type':'application/json'
     }
 })
-
+console.log("API BASE URL:", api.defaults.baseURL);
 
 api.interceptors.request.use(
     async (config) => {
