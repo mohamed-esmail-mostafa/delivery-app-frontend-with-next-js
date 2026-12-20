@@ -21,7 +21,7 @@ export default function StoreActionsMenu({ onEdit, onAssignCategories, store }: 
         <DropdownMenuContent>
           <DropdownMenuItem onClick={() => router.push(`/dashboard/stores/update/${store?.slug}`)}> <Edit2Icon className="me-1.5 size-3.5" /> {tc('edit')} </DropdownMenuItem>
 
-          <DropdownMenuItem
+          {/* <DropdownMenuItem
             onClick={() =>
               router.push(
                 `/dashboard/stores/update/?data=${encodeURIComponent(
@@ -32,10 +32,10 @@ export default function StoreActionsMenu({ onEdit, onAssignCategories, store }: 
           >
             <Edit2Icon className="me-1.5 size-3.5" />
             {tc("edit")}
-          </DropdownMenuItem>
+          </DropdownMenuItem> */}
           <DropdownMenuItem onClick={() => onAssignCategories(store)} > <Tags className="me-1.5 size-3.5" /> {tStores('actions.assignCategories')} </DropdownMenuItem>
           <DropdownMenuItem onClick={() => onAssignCategories(store)} > <Trash2 className="me-1.5 size-3.5" /> {tc('delete')} </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => router.push(`/dashboard/stores/products/${store?.id}`)} > <PlusIcon className="me-1.5 size-3.5" /> {tStores('actions.add-product')} </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => router.push(`/dashboard/stores/products/create/${store?.id}`)} > <PlusIcon className="me-1.5 size-3.5" /> {tStores('actions.add-product')} </DropdownMenuItem>
           <DropdownMenuItem onClick={() => router.push(`/dashboard/stores/ai-menu/${store?.id}`)} > <PlusCircleIcon className="me-1.5 size-3.5" /> {tStores('actions.add-bulk-products')} </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

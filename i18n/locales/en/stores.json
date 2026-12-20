@@ -154,5 +154,78 @@
       "optionRequired": "Option is required",
       "productsMin": "Add at least one product"
     }
+  },
+  "products": {
+    "title": "Store Products",
+    "subtitle": "Create, update, and manage products for this store.",
+    "addProduct": "Add Product",
+    "searchPlaceholder": "Search products by name or description...",
+    "clearSearch": "Clear search",
+    "totalCount": "{{count}} products",
+    "refresh": "Refresh",
+    "errorLoading": "Failed to load store products. Please try again.",
+    "retry": "Retry",
+    "empty": {
+      "title": "No products yet",
+      "description": "Start adding products to this store's catalog.",
+      "searchTitle": "No matching products",
+      "searchDescription": "Try adjusting your search query or clear the filter."
+    },
+    "card": {
+      "noImage": "No Image",
+      "active": "Active",
+      "inactive": "Inactive",
+      "available": "Available",
+      "unavailable": "Unavailable",
+      "featured": "Featured",
+      "optionsCount": "{{count}} options",
+      "fromPrice": "From {{price}}",
+      "edit": "Edit",
+      "toggleSuccess": "Product status updated",
+      "toggleError": "Failed to update product status"
+    },
+    "pagination": {
+      "showing": "Showing {{from}} to {{to}} of {{total}} products",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {{current}} of {{last}}"
+    },
+    "dialog": {
+      "createTitle": "Add New Product",
+      "editTitle": "Edit Product",
+      "createDescription": "Enter product details, category, image, and pricing.",
+      "editDescription": "Update product details and save your changes.",
+      "name": "Product Name",
+      "namePlaceholder": "e.g. Cheese Burger",
+      "description": "Description",
+      "descriptionPlaceholder": "Enter a short product description...",
+      "category": "Store Category",
+      "categoryPlaceholder": "Select category",
+      "price": "Base Price",
+      "pricePlaceholder": "0.00",
+      "image": "Product Image",
+      "attributesTitle": "Product Attributes & Options",
+      "attributesHint": "Optional: add attributes (e.g. Size) with option prices.",
+      "addAttribute": "Add Attribute",
+      "selectAttribute": "Select attribute",
+      "removeAttribute": "Remove",
+      "addValue": "Add Option",
+      "valuePlaceholder": "Option (e.g. Small)",
+      "valuePricePlaceholder": "Price",
+      "createButton": "Create Product",
+      "updateButton": "Save Changes",
+      "successCreate": "Product created successfully",
+      "successUpdate": "Product updated successfully",
+      "errorCreate": "Failed to create product",
+      "errorUpdate": "Failed to update product"
+    },
+    "validation": {
+      "nameRequired": "Product name is required",
+      "nameMin": "Name must be at least 2 characters",
+      "categoryRequired": "Category is required",
+      "priceInvalid": "Enter a valid non-negative price",
+      "attributeRequired": "Attribute is required",
+      "valueRequired": "Option value is required"
+    }
   }
 }

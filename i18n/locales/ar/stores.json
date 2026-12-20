@@ -154,5 +154,78 @@
       "optionRequired": "اسم الخيار مطلوب",
       "productsMin": "أضف منتجاً واحداً على الأقل"
     }
+  },
+  "products": {
+    "title": "منتجات المتجر",
+    "subtitle": "إضافة وتعديل وإدارة جميع منتجات هذا المتجر.",
+    "addProduct": "إضافة منتج",
+    "searchPlaceholder": "ابحث باسم المنتج أو الوصف...",
+    "clearSearch": "مسح البحث",
+    "totalCount": "{{count}} منتج",
+    "refresh": "تحديث",
+    "errorLoading": "حدث خطأ أثناء تحميل منتجات المتجر. يرجى المحاولة مرة أخرى.",
+    "retry": "إعادة المحاولة",
+    "empty": {
+      "title": "لا توجد منتجات بعد",
+      "description": "ابدأ بإضافة منتجات إلى قائمة هذا المتجر.",
+      "searchTitle": "لا توجد منتجات مطابقة",
+      "searchDescription": "جرّب تعديل كلمات البحث أو مسح الفلتر."
+    },
+    "card": {
+      "noImage": "لا توجد صورة",
+      "active": "نشط",
+      "inactive": "غير نشط",
+      "available": "متاح",
+      "unavailable": "غير متاح",
+      "featured": "مميز",
+      "optionsCount": "{{count}} خيارات",
+      "fromPrice": "يبدأ من {{price}}",
+      "edit": "تعديل",
+      "toggleSuccess": "تم تحديث حالة المنتج",
+      "toggleError": "حدث خطأ أثناء تحديث حالة المنتج"
+    },
+    "pagination": {
+      "showing": "عرض {{from}} إلى {{to}} من أصل {{total}} منتج",
+      "previous": "السابق",
+      "next": "التالي",
+      "pageOf": "صفحة {{current}} من {{last}}"
+    },
+    "dialog": {
+      "createTitle": "إضافة منتج جديد",
+      "editTitle": "تعديل بيانات المنتج",
+      "createDescription": "أدخل بيانات المنتج والتصنيف والصورة والأسعار.",
+      "editDescription": "قم بتحديث بيانات المنتج ثم احفظ التغييرات.",
+      "name": "اسم المنتج",
+      "namePlaceholder": "مثال: برجر جبنة",
+      "description": "الوصف",
+      "descriptionPlaceholder": "أدخل وصفاً مختصراً للمنتج...",
+      "category": "تصنيف المتجر",
+      "categoryPlaceholder": "اختر التصنيف",
+      "price": "السعر الأساسي",
+      "pricePlaceholder": "0.00",
+      "image": "صورة المنتج",
+      "attributesTitle": "خصائص وخيارات المنتج",
+      "attributesHint": "اختياري: أضف خصائص (مثل الحجم) مع أسعار كل خيار.",
+      "addAttribute": "إضافة خاصية",
+      "selectAttribute": "اختر الخاصية",
+      "removeAttribute": "حذف",
+      "addValue": "إضافة خيار",
+      "valuePlaceholder": "الخيار (مثال: صغير)",
+      "valuePricePlaceholder": "السعر",
+      "createButton": "إضافة المنتج",
+      "updateButton": "حفظ التغييرات",
+      "successCreate": "تم إضافة المنتج بنجاح",
+      "successUpdate": "تم تعديل المنتج بنجاح",
+      "errorCreate": "حدث خطأ أثناء إضافة المنتج",
+      "errorUpdate": "حدث خطأ أثناء تعديل المنتج"
+    },
+    "validation": {
+      "nameRequired": "اسم المنتج مطلوب",
+      "nameMin": "يجب أن يكون الاسم حرفين على الأقل",
+      "categoryRequired": "التصنيف مطلوب",
+      "priceInvalid": "أدخل سعراً صحيحاً أكبر من أو يساوي 0",
+      "attributeRequired": "الخاصية مطلوبة",
+      "valueRequired": "اسم الخيار مطلوب"
+    }
   }
 }

@@ -8,7 +8,7 @@ interface StoreCategoriesResponse {
 }
 
 export default function useStoreCategories(storeId?: number | null) {
-  return useQuery<Category[]>({
+  const{data,isLoading,isError,error,isFetching, refetch}= useQuery<Category[]>({
     queryKey: ['store-categories', storeId],
     enabled: !!storeId,
     queryFn: async () => {
@@ -16,4 +16,9 @@ export default function useStoreCategories(storeId?: number | null) {
       return data.data ?? [];
     },
   });
+
+
+  return{
+      data,isLoading,isError,error,isFetching, refetch
+  }
 }

@@ -106,6 +106,15 @@ export default function AuthMenu() {
             {tAuth("menu.myAccount")}
           </DropdownMenuLabel>
 
+{user?.role === "admin" ?  <DropdownMenuItem >
+            <Link
+              href="/dashbord"
+              className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2.5"
+            >
+              <UserRound className="size-4 text-muted-foreground" />
+              <span>{tAuth("menu.dashboard")}</span>
+            </Link>
+          </DropdownMenuItem>:null }
           <DropdownMenuItem >
             <Link
               href="/profile"

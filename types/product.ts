@@ -6,6 +6,84 @@ export interface StoreAttribute {
   updatedAt?: string;
 }
 
+export interface ProductAttributeValue {
+  id?: number;
+  value: string;
+  price: number;
+}
+
+export interface ProductAttributeItem {
+  id: number;
+  name: string;
+  slug?: string;
+  values: ProductAttributeValue[];
+}
+
+export interface Product {
+  id: number;
+  storeId: number;
+  storeCategoryId: number;
+  categoryId: number;
+  name: string;
+  slug: string;
+  description?: string | null;
+  price?: number | null;
+  image?: string | null;
+  isActive: boolean;
+  isFeatured: boolean;
+  isAvailable: boolean;
+  createdAt: string;
+  updatedAt: string;
+  category?: {
+    id: number;
+    name: string;
+  } | null;
+  storeCategory?: {
+    id: number;
+    name?: string | null;
+    categoryId: number;
+  } | null;
+  attributes?: ProductAttributeItem[];
+}
+
+export interface ProductMeta {
+  total: number;
+  per_page: number;
+  current_page: number;
+  last_page: number;
+  from: number;
+  to: number;
+  has_next_page: boolean;
+  has_previous_page: boolean;
+}
+
+export interface PaginatedProducts {
+  data: Product[];
+  meta: ProductMeta;
+}
+
+export interface ProductAttributeDto {
+  attributeId: number;
+  values: {
+    value: string;
+    price?: number;
+  }[];
+}
+
+export interface CreateProductPayload {
+  storeId: number;
+  storeCategoryId: number;
+  name: string;
+  description?: string;
+  price?: number;
+  image?: string;
+  attributes?: ProductAttributeDto[];
+}
+
+export interface UpdateProductPayload extends Partial<CreateProductPayload> {
+  id: number;
+}
+
 export interface ProductVariantFormItem {
   value: string;
   price: string;
