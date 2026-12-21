@@ -14,6 +14,7 @@ import useAuth from "@/hooks/auth/use-auth"
 import Cookies from 'js-cookie'
 import HomeStoreTypes from "./home-store-types"
 import HomeStoresSection from "./home-stores-section"
+import HomePlaceProducts from "./home-place-products"
 export default function HomeShell() {
   const [cartOpen, setCartOpen] = useState(false)
   const {isLoading , isAuthenticated , user}=useAuth()
@@ -56,6 +57,7 @@ export default function HomeShell() {
         <HomeBannersSection />
         <HomeCategoriesSection />
         <HomeStoresSection />
+        <HomePlaceProducts />
 
 
         {/* <HomePopularProducts

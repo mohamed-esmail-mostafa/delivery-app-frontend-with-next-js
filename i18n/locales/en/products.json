@@ -1,0 +1,9 @@
+{
+  "homeTitle": "Featured Products",
+  "homeDescription": "Discover products available in your area",
+  "featured": "Featured",
+  "available": "Available",
+  "loadError": "Something went wrong while loading products",
+  "emptyTitle": "No products available",
+  "emptyDescription": "There are no products available in your area right now"
+}
