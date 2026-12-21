@@ -16,7 +16,7 @@ const PlacesContext = createContext<PlacesContextType | undefined>(
 
 export default function PlacesProvider({ children }: { children: ReactNode }) {
     const [selectedPlace, setSelectedPlace] = useState<Place | null>(null)
-  const [initialized, setInitialized] = useState(false)
+    const [initialized, setInitialized] = useState(false)
 
 
    // Restore selected place

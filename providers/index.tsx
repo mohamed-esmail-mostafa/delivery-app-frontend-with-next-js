@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { AuthProvider } from '@/context/auth-provider'
 import CookieProvider from '@/context/cookie-provider'
 import PlacesProvider from '@/context/places-provider'
+import CartProvider from '@/context/cart-provider'
 export default function Providers({ children }: { children: React.ReactNode }) {
   const queryClient = new QueryClient()
 
@@ -16,9 +17,10 @@ export default function Providers({ children }: { children: React.ReactNode }) {
           <AuthProvider>
             <CookieProvider>
               <PlacesProvider>
-                {children}
-              </PlacesProvider>
-              
+                <CartProvider>
+                  {children}
+                </CartProvider>   
+              </PlacesProvider>  
             </CookieProvider>
           </AuthProvider>
         </ThemeProvider>

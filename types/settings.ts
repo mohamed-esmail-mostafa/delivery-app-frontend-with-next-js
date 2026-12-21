@@ -14,6 +14,8 @@ export interface Setting {
   maintenance_mode: boolean
   maintenance_message: string | null
   order_extra_ratio: string | null
+  currency_ar:string
+  currency_en:string
   createdAt: string
   updatedAt: string
 }

@@ -12,6 +12,7 @@ import { Sheet } from "../ui/sheet"
 import HomeSelectPlace from "./home-select-place"
 import useAuth from "@/hooks/auth/use-auth"
 import AuthMenu from "../ui/auth-menu"
+import useSettings from "@/hooks/settings/use-settings"
 
 interface HomeHeaderProps {
   totalItems: number
@@ -24,7 +25,8 @@ export default function HomeHeader({
 }: HomeHeaderProps) {
   const { t } = useTranslation("home")
   const {isAuthenticated}=useAuth()
-
+  const{settings}=useSettings()
+console.log(settings)
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 md:px-6">
@@ -34,10 +36,10 @@ export default function HomeHeader({
             className="flex shrink-0 items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs">
-              <Truck className="size-4" aria-hidden="true" />
+             <img src={settings?.logo || ''} alt={settings?.name_ar} />
             </span>
             <span className="hidden text-sm font-semibold tracking-tight text-foreground sm:inline">
-              {t("header.brandName")}
+              {settings?.name_ar}
             </span>
           </Link>
 
