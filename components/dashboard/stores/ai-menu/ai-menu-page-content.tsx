@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { useParams } from 'next/navigation';
-import { useQuery } from '@tanstack/react-query';
+import Link from 'next/link';
+import { useParams, useRouter } from 'next/navigation';
+import { AxiosError } from 'axios';
 import { FormikErrors, FormikTouched, useFormik } from 'formik';
 import * as Yup from 'yup';
-import { CheckCheck, Loader2, Plus, Save, Sparkles, Trash2 } from 'lucide-react';
-import { api } from '@/lib/axios';
+import { ArrowLeft, CheckCheck, Loader2, Plus, Save, Sparkles, Trash2 } from 'lucide-react';
 import PageHeader from '@/components/ui/page-header';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -19,16 +19,16 @@ import {
 } from '@/components/ui/select';
 import { toast } from '@/components/ui/toast';
 import useImports from '@/hooks/use-imports';
-import { Category } from '@/types/category';
+import useStoreCategories from '@/hooks/stores/use-store-categories';
+import useAttributes from '@/hooks/attributes/use-attributes';
+import useBulkCreateProducts from '@/hooks/products/use-bulk-create-products';
 import {
-  BulkCreateProductItemPayload,
+  CreateProductPayload,
   ImportedProductFormItem,
   StoreAttribute,
 } from '@/types/product';
-import useBulkCreateProducts from '@/hooks/products/use-bulk-create-products';
 import MenuImportTabs from './menu-import-tabs';
 import ProductReviewCard from './product-review-card';
-import Link from 'next/link';
 
 interface AiMenuFormValues {
   products: ImportedProductFormItem[];
@@ -36,23 +36,21 @@ interface AiMenuFormValues {
 
 export default function AiMenuPageContent() {
   const { id } = useParams<{ id: string }>();
+  const storeId = Number(id);
+  const router = useRouter();
   const { tStores } = useImports();
   const [bulkCategoryId, setBulkCategoryId] = useState('');
   const [bulkAttributeId, setBulkAttributeId] = useState('');
 
   const bulkCreateMutation = useBulkCreateProducts();
+  const { data: categories = [] } = useStoreCategories(storeId);
+  const { data: attributesRaw } = useAttributes();
 
-  const { data: categories = [] } = useQuery<Category[]>({
-    queryKey: ['store-categories', id],
-    enabled: Boolean(id),
-    queryFn: () =>
-      api.get(`/stores/${id}/categories`).then((res) => res.data?.data ?? []),
-  });
-
-  const { data: attributes = [] } = useQuery<StoreAttribute[]>({
-    queryKey: ['attributes'],
-    queryFn: () => api.get('/attributes').then((res) => res.data ?? []),
-  });
+  const attributes: StoreAttribute[] = useMemo(() => {
+    if (Array.isArray(attributesRaw)) return attributesRaw;
+    if (attributesRaw && Array.isArray(attributesRaw.data)) return attributesRaw.data;
+    return [];
+  }, [attributesRaw]);
 
   const validationSchema = useMemo(
     () =>
@@ -64,7 +62,7 @@ export default function AiMenuPageContent() {
                 .trim()
                 .min(2, tStores('aiMenu.validation.nameTooShort'))
                 .required(tStores('aiMenu.validation.nameRequired')),
-              categoryId: Yup.string().required(tStores('aiMenu.validation.categoryRequired')),
+              storeCategoryId: Yup.string().required(tStores('aiMenu.validation.categoryRequired')),
               hasVariants: Yup.boolean().required(),
               price: Yup.string().when('hasVariants', {
                 is: false,
@@ -121,23 +119,30 @@ export default function AiMenuPageContent() {
     },
     validationSchema,
     onSubmit: async (values) => {
-      if (!id) return;
+      if (!storeId) return;
 
-      const productsPayload: BulkCreateProductItemPayload[] = values.products.map((item) => {
-        const base: BulkCreateProductItemPayload = {
+      const productsPayload: CreateProductPayload[] = values.products.map((item) => {
+        const base: CreateProductPayload = {
+          storeId,
+          storeCategoryId: Number(item.storeCategoryId),
           name: item.name.trim(),
-          categoryId: Number(item.categoryId),
           ...(item.image ? { image: item.image } : {}),
+          ...(item.image_id ? { image_id: item.image_id } : {}),
+          product_type: item.hasVariants ? 'variable' : 'simple',
         };
 
         if (item.hasVariants) {
           return {
             ...base,
-            attributeId: Number(item.attributeId),
-            variants: item.variants.map((v) => ({
-              value: v.value.trim(),
-              price: Number(v.price),
-            })),
+            attributes: [
+              {
+                attributeId: Number(item.attributeId),
+                values: item.variants.map((v) => ({
+                  value: v.value.trim(),
+                  price: Number(v.price),
+                })),
+              },
+            ],
           };
         }
 
@@ -149,7 +154,7 @@ export default function AiMenuPageContent() {
 
       try {
         await bulkCreateMutation.mutateAsync({
-          storeId: Number(id),
+          storeId,
           products: productsPayload,
         });
 
@@ -157,10 +162,16 @@ export default function AiMenuPageContent() {
           title: tStores('aiMenu.review.saveSuccess', { count: productsPayload.length }),
           type: 'success',
         });
-        formik.resetForm({ values: { products: [] } });
-      } catch {
+        router.push(`/dashboard/stores/products/${storeId}`);
+      } catch (error) {
+        const axiosError = error as AxiosError<{ message?: string | string[] }>;
+        const serverMessage = axiosError?.response?.data?.message;
+        const formattedMessage = Array.isArray(serverMessage)
+          ? serverMessage.join(', ')
+          : serverMessage;
+
         toast.add({
-          title: tStores('aiMenu.review.saveError'),
+          title: formattedMessage || tStores('aiMenu.review.saveError'),
           type: 'error',
         });
       }
@@ -170,7 +181,7 @@ export default function AiMenuPageContent() {
   const handleImportProducts = (imported: ImportedProductFormItem[]) => {
     const withDefaults = imported.map((item) => ({
       ...item,
-      categoryId: item.categoryId || bulkCategoryId,
+      storeCategoryId: item.storeCategoryId || bulkCategoryId,
       attributeId: item.hasVariants ? item.attributeId || bulkAttributeId : item.attributeId,
     }));
 
@@ -181,8 +192,9 @@ export default function AiMenuPageContent() {
     const newProduct: ImportedProductFormItem = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       name: '',
-      categoryId: bulkCategoryId,
+      storeCategoryId: bulkCategoryId,
       image: '',
+      image_id: '',
       hasVariants: false,
       price: '',
       attributeId: bulkAttributeId,
@@ -201,7 +213,7 @@ export default function AiMenuPageContent() {
     if (!bulkCategoryId) return;
     const updated = formik.values.products.map((p) => ({
       ...p,
-      categoryId: bulkCategoryId,
+      storeCategoryId: bulkCategoryId,
     }));
     formik.setFieldValue('products', updated);
     toast.add({ title: tStores('aiMenu.review.appliedCategory'), type: 'success' });
@@ -225,16 +237,18 @@ export default function AiMenuPageContent() {
         title={tStores('aiMenu.title')}
         subtitle={tStores('aiMenu.subtitle')}
       >
-        {/* <Button type="button" variant="outline" onClick={handleAddEmptyProduct}>
-          <Plus className="me-2 size-4" />
-          {tStores('aiMenu.addManualProduct')}
-        </Button> */}
-        <Link href={`/dashboard/stores/products/${id}`}>
-          <Button type="button" variant="outline" >
+        <div className="flex flex-wrap items-center gap-2">
+          <Link href={`/dashboard/stores/products/${storeId}`}>
+            <Button type="button" variant="outline">
+              <ArrowLeft className="me-2 size-4" />
+              {tStores('products.form.backToProducts')}
+            </Button>
+          </Link>
+          <Button type="button" variant="outline" onClick={handleAddEmptyProduct}>
             <Plus className="me-2 size-4" />
             {tStores('aiMenu.addManualProduct')}
           </Button>
-        </Link>
+        </div>
       </PageHeader>
 
       <MenuImportTabs onImportProducts={handleImportProducts} />
@@ -261,11 +275,15 @@ export default function AiMenuPageContent() {
                     <SelectValue placeholder={tStores('aiMenu.review.bulkCategory')} />
                   </SelectTrigger>
                   <SelectContent>
-                    {categories.map((cat) => (
-                      <SelectItem key={cat.id} value={String(cat.id)}>
-                        {cat.name}
-                      </SelectItem>
-                    ))}
+                    {categories.map((cat) => {
+                      const valueId =
+                        (cat as { storeCategoryId?: number }).storeCategoryId ?? cat.id;
+                      return (
+                        <SelectItem key={valueId} value={String(valueId)}>
+                          {cat.name}
+                        </SelectItem>
+                      );
+                    })}
                   </SelectContent>
                 </Select>
                 <Button

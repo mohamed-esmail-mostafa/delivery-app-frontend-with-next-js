@@ -103,8 +103,9 @@ export interface ProductVariantFormItem {
 export interface ImportedProductFormItem {
   id: string;
   name: string;
-  categoryId: string;
+  storeCategoryId: string;
   image: string;
+  image_id: string;
   hasVariants: boolean;
   price: string;
   attributeId: string;

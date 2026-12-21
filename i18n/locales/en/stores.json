@@ -17,7 +17,8 @@
   "actions": {
     "assignCategories": "Categories",
     "add-product":"Add Product",
-    "add-bulk-products":"Add Bulk Products"
+    "add-bulk-products":"Add Bulk Products",
+    "showAllProducts":"Show All Store Products"
   },
   "empty": {
     "title": "No stores yet",
@@ -141,7 +142,12 @@
       "saving": "Saving Products...",
       "saveAll": "Save All Products ({{count}})",
       "saveSuccess": "Saved {{count}} products successfully",
-      "saveError": "Failed to save products. Please check your inputs."
+      "saveError": "Failed to save products. Please check your inputs.",
+      "multiPriceBadge": "{{count}} options",
+      "imageUrlPlaceholder": "Image URL (suggested or custom)",
+      "suggestImage": "Suggest Meal Image",
+      "imageSuggested": "Suggested image applied",
+      "noImageFound": "No matching meal image found"
     },
     "validation": {
       "nameTooShort": "Name is too short",

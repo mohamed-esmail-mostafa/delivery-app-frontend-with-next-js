@@ -17,7 +17,8 @@
   "actions": {
     "assignCategories": "التصنيفات",
     "add-product":" اضافة منتج ",
-    "add-bulk-products":" اضافة مجموعة منتجات "
+    "add-bulk-products":" اضافة مجموعة منتجات ",
+    "showAllProducts":" عرض جميع منتجات المتجر "
   },
   "empty": {
     "title": "لا توجد متاجر بعد",
@@ -141,7 +142,12 @@
       "saving": "جاري حفظ المنتجات...",
       "saveAll": "حفظ جميع المنتجات ({{count}})",
       "saveSuccess": "تم حفظ {{count}} منتج بنجاح",
-      "saveError": "حدث خطأ أثناء حفظ المنتجات. يرجى مراجعة البيانات."
+      "saveError": "حدث خطأ أثناء حفظ المنتجات. يرجى مراجعة البيانات.",
+      "multiPriceBadge": "{{count}} خيارات",
+      "imageUrlPlaceholder": "رابط الصورة (مقترح أو مخصص)",
+      "suggestImage": "اقتراح صورة للوجبة",
+      "imageSuggested": "تم تعيين الصورة المقترحة",
+      "noImageFound": "لم يتم العثور على صورة مطابقة"
     },
     "validation": {
       "nameTooShort": "الاسم قصير جداً",

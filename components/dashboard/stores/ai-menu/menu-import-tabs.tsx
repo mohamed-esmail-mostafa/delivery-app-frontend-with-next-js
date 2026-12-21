@@ -69,8 +69,9 @@ export function parseManualMenuText(text: string): ImportedProductFormItem[] {
           return {
             id: createEmptyProductId(),
             name,
-            categoryId: '',
+            storeCategoryId: '',
             image: '',
+            image_id: '',
             hasVariants: true,
             price: '',
             attributeId: '',
@@ -85,8 +86,9 @@ export function parseManualMenuText(text: string): ImportedProductFormItem[] {
         return {
           id: createEmptyProductId(),
           name: match[1].trim(),
-          categoryId: '',
+          storeCategoryId: '',
           image: '',
+          image_id: '',
           hasVariants: false,
           price: match[2],
           attributeId: '',
@@ -98,8 +100,9 @@ export function parseManualMenuText(text: string): ImportedProductFormItem[] {
       return {
         id: createEmptyProductId(),
         name: line,
-        categoryId: '',
+        storeCategoryId: '',
         image: '',
+        image_id: '',
         hasVariants: false,
         price: '',
         attributeId: '',
@@ -107,6 +110,17 @@ export function parseManualMenuText(text: string): ImportedProductFormItem[] {
       };
     })
     .filter((item): item is ImportedProductFormItem => Boolean(item && item.name.length > 0));
+}
+
+async function fetchSuggestedImage(query: string): Promise<string> {
+  try {
+    const res = await fetch(`/api/menu/suggest-image?q=${encodeURIComponent(query)}`);
+    if (!res.ok) return '';
+    const data = await res.json();
+    return typeof data?.imageUrl === 'string' ? data.imageUrl : '';
+  } catch {
+    return '';
+  }
 }
 
 export default function MenuImportTabs({ onImportProducts }: MenuImportTabsProps) {
@@ -118,6 +132,7 @@ export default function MenuImportTabs({ onImportProducts }: MenuImportTabsProps
   const [isDragging, setIsDragging] = useState(false);
   const [manualText, setManualText] = useState('');
   const [loading, setLoading] = useState(false);
+  const [manualLoading, setManualLoading] = useState(false);
 
   useEffect(() => {
     if (!image) {
@@ -185,16 +200,36 @@ export default function MenuImportTabs({ onImportProducts }: MenuImportTabsProps
       }
 
       const mapped: ImportedProductFormItem[] = (result.data ?? []).map(
-        (item: { name?: string; price?: number | null; imageUrl?: string | null; categoryId?: number | null }) => ({
-          id: createEmptyProductId(),
-          name: String(item.name ?? ''),
-          categoryId: item.categoryId ? String(item.categoryId) : '',
-          image: item.imageUrl ?? '',
-          hasVariants: false,
-          price: item.price !== null && item.price !== undefined ? String(item.price) : '',
-          attributeId: '',
-          variants: [{ value: '', price: '' }],
-        })
+        (item: {
+          name?: string;
+          price?: number | null;
+          variants?: { value: string; price: number }[];
+          imageUrl?: string | null;
+          categoryId?: number | null;
+        }) => {
+          const rawVariants = Array.isArray(item.variants) ? item.variants : [];
+          const hasVariants = rawVariants.length > 0;
+
+          return {
+            id: createEmptyProductId(),
+            name: String(item.name ?? ''),
+            storeCategoryId: item.categoryId ? String(item.categoryId) : '',
+            image: item.imageUrl ?? '',
+            image_id: '',
+            hasVariants,
+            price:
+              !hasVariants && item.price !== null && item.price !== undefined
+                ? String(item.price)
+                : '',
+            attributeId: '',
+            variants: hasVariants
+              ? rawVariants.map((v) => ({
+                  value: String(v.value),
+                  price: String(v.price),
+                }))
+              : [{ value: '', price: '' }],
+          };
+        }
       );
 
       if (!mapped.length) {
@@ -220,10 +255,10 @@ export default function MenuImportTabs({ onImportProducts }: MenuImportTabsProps
     }
   };
 
-  const handleManualImport = () => {
-    const products = parseManualMenuText(manualText);
+  const handleManualImport = async () => {
+    const parsed = parseManualMenuText(manualText);
 
-    if (!products.length) {
+    if (!parsed.length) {
       toast.add({
         title: tStores('aiMenu.manual.emptyError'),
         type: 'error',
@@ -231,11 +266,23 @@ export default function MenuImportTabs({ onImportProducts }: MenuImportTabsProps
       return;
     }
 
-    onImportProducts(products);
-    toast.add({
-      title: tStores('aiMenu.manual.importedSuccess', { count: products.length }),
-      type: 'success',
-    });
+    setManualLoading(true);
+    try {
+      const withSuggestedImages = await Promise.all(
+        parsed.map(async (item) => ({
+          ...item,
+          image: await fetchSuggestedImage(item.name),
+        }))
+      );
+
+      onImportProducts(withSuggestedImages);
+      toast.add({
+        title: tStores('aiMenu.manual.importedSuccess', { count: withSuggestedImages.length }),
+        type: 'success',
+      });
+    } finally {
+      setManualLoading(false);
+    }
   };
 
   return (
@@ -378,9 +425,13 @@ export default function MenuImportTabs({ onImportProducts }: MenuImportTabsProps
               <Button
                 type="button"
                 onClick={handleManualImport}
-                disabled={!manualText.trim()}
+                disabled={!manualText.trim() || manualLoading}
               >
-                <Upload className="me-2 size-4" />
+                {manualLoading ? (
+                  <Loader2 className="me-2 size-4 animate-spin" />
+                ) : (
+                  <Upload className="me-2 size-4" />
+                )}
                 {tStores('aiMenu.manual.importButton')}
               </Button>
             </div>

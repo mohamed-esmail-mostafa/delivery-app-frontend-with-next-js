@@ -1,8 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { FormikErrors, FormikTouched } from 'formik';
-import { Layers, Plus, Trash2, DollarSign } from 'lucide-react';
+import { DollarSign, Layers, Loader2, Plus, Sparkles, Trash2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/select';
 import InputError from '@/components/ui/input-error';
 import { CloudinaryImageUpload } from '@/components/ui/cloudinary-image-upload';
+import { toast } from '@/components/ui/toast';
 import useImports from '@/hooks/use-imports';
 import { Category } from '@/types/category';
 import { ImportedProductFormItem, StoreAttribute } from '@/types/product';
@@ -43,6 +44,7 @@ export default function ProductReviewCard({
   onRemove,
 }: ProductReviewCardProps) {
   const { tStores } = useImports();
+  const [suggesting, setSuggesting] = useState(false);
   const basePath = `products.${index}`;
 
   const handleTogglePricingMode = (hasVariants: boolean) => {
@@ -64,15 +66,42 @@ export default function ProductReviewCard({
     setFieldValue(`${basePath}.variants`, next);
   };
 
+  const handleSuggestImage = async () => {
+    const query = product.name.trim();
+    if (!query) return;
+
+    try {
+      setSuggesting(true);
+      const res = await fetch(`/api/menu/suggest-image?q=${encodeURIComponent(query)}`);
+      const data = await res.json();
+      if (res.ok && data?.imageUrl) {
+        setFieldValue(`${basePath}.image`, data.imageUrl);
+        setFieldValue(`${basePath}.image_id`, '');
+        toast.add({ title: tStores('aiMenu.review.imageSuggested'), type: 'success' });
+      } else {
+        toast.add({ title: tStores('aiMenu.review.noImageFound'), type: 'error' });
+      }
+    } catch {
+      toast.add({ title: tStores('aiMenu.review.noImageFound'), type: 'error' });
+    } finally {
+      setSuggesting(false);
+    }
+  };
+
   return (
     <Card className="overflow-hidden transition-shadow hover:shadow-md">
       <CardContent className="p-4 sm:p-5">
         <div className="mb-4 flex items-center justify-between gap-2 border-b pb-3">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Badge variant="outline">#{index + 1}</Badge>
             <span className="line-clamp-1 text-sm font-semibold">
               {product.name.trim() || tStores('aiMenu.review.untitled')}
             </span>
+            {product.hasVariants && (
+              <Badge variant="secondary" className="text-[11px]">
+                {tStores('aiMenu.review.multiPriceBadge', { count: product.variants.length })}
+              </Badge>
+            )}
           </div>
 
           <Button
@@ -88,16 +117,48 @@ export default function ProductReviewCard({
         </div>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Product Image */}
-          <div className="lg:col-span-3">
+          {/* Product Image + URL Override + Suggest */}
+          <div className="space-y-2.5 lg:col-span-3">
             <CloudinaryImageUpload
               id={`product-image-${product.id}`}
               label={tStores('aiMenu.review.productImage')}
               variant="square"
               folder="products"
               value={product.image}
-              onChange={(url) => setFieldValue(`${basePath}.image`, url)}
+              publicId={product.image_id}
+              onChange={(uploaded) => {
+                setFieldValue(`${basePath}.image`, uploaded?.url ?? '');
+                setFieldValue(`${basePath}.image_id`, uploaded?.publicId ?? '');
+              }}
             />
+
+            <div className="space-y-1.5">
+              <Input
+                dir="ltr"
+                value={product.image}
+                placeholder={tStores('aiMenu.review.imageUrlPlaceholder')}
+                onChange={(e) => {
+                  setFieldValue(`${basePath}.image`, e.target.value);
+                  setFieldValue(`${basePath}.image_id`, '');
+                }}
+                className="h-8 text-xs"
+              />
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-8 w-full text-xs"
+                disabled={!product.name.trim() || suggesting}
+                onClick={handleSuggestImage}
+              >
+                {suggesting ? (
+                  <Loader2 className="me-1.5 size-3.5 animate-spin" />
+                ) : (
+                  <Sparkles className="me-1.5 size-3.5" />
+                )}
+                {tStores('aiMenu.review.suggestImage')}
+              </Button>
+            </div>
           </div>
 
           {/* Product Details & Pricing */}
@@ -120,26 +181,32 @@ export default function ProductReviewCard({
                 )}
               </div>
 
-              {/* Category */}
+              {/* Store Category */}
               <div className="space-y-1.5">
                 <Label>{tStores('aiMenu.review.category')} *</Label>
                 <Select
-                  value={product.categoryId}
-                  onValueChange={(value) => setFieldValue(`${basePath}.categoryId`, value ?? '')}
+                  value={product.storeCategoryId}
+                  onValueChange={(value) =>
+                    setFieldValue(`${basePath}.storeCategoryId`, value ?? '')
+                  }
                 >
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder={tStores('aiMenu.review.categoryPlaceholder')} />
                   </SelectTrigger>
                   <SelectContent>
-                    {categories.map((category) => (
-                      <SelectItem key={category.id} value={String(category.id)}>
-                        {category.name}
-                      </SelectItem>
-                    ))}
+                    {categories.map((category) => {
+                      const valueId =
+                        (category as { storeCategoryId?: number }).storeCategoryId ?? category.id;
+                      return (
+                        <SelectItem key={valueId} value={String(valueId)}>
+                          {category.name}
+                        </SelectItem>
+                      );
+                    })}
                   </SelectContent>
                 </Select>
-                {touched?.categoryId && errors?.categoryId && (
-                  <InputError message={String(errors.categoryId)} />
+                {touched?.storeCategoryId && errors?.storeCategoryId && (
+                  <InputError message={String(errors.storeCategoryId)} />
                 )}
               </div>
             </div>

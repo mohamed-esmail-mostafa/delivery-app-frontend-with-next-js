@@ -20,7 +20,7 @@ export default function StoreActionsMenu({ onEdit, onAssignCategories, store }: 
         <DropdownMenuTrigger className="bg-gray-200 rounded-full p-1"><EllipsisVertical size={20} /></DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuItem onClick={() => router.push(`/dashboard/stores/update/${store?.slug}`)}> <Edit2Icon className="me-1.5 size-3.5" /> {tc('edit')} </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => router.push(`/dashboard/stores/products/${store?.id}`)}> <Edit2Icon className="me-1.5 size-3.5" /> {tc('show-all-products')} </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => router.push(`/dashboard/stores/products/${store?.id}`)}> <Edit2Icon className="me-1.5 size-3.5" /> {tStores('actions.showAllProducts')} </DropdownMenuItem>
 
           {/* <DropdownMenuItem
             onClick={() =>
