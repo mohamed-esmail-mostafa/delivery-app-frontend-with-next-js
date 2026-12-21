@@ -12,15 +12,18 @@ export default function useBulkCreateProducts() {
 
   return useMutation({
     mutationFn: async ({ products }: BulkSaveInput) => {
-      const results = await Promise.all(
-        products.map((product) => api.post('/products', product).then((res) => res.data))
-      );
-      return results;
+      const { data } = await api.post('/products/bulk', {
+        products,
+      });
+
+      return data;
     },
+
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({
         queryKey: ['products'],
       });
+
       queryClient.invalidateQueries({
         queryKey: ['store-products', variables.storeId],
       });

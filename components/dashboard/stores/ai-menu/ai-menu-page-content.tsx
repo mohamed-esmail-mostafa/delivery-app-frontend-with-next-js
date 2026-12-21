@@ -119,6 +119,7 @@ export default function AiMenuPageContent() {
     },
     validationSchema,
     onSubmit: async (values) => {
+      console.log("values" ,values , "storeId" , storeId)
       if (!storeId) return;
 
       const productsPayload: CreateProductPayload[] = values.products.map((item) => {
@@ -158,6 +159,7 @@ export default function AiMenuPageContent() {
       });
 
       try {
+        console.log("productsPayload" ,productsPayload)
         await bulkCreateMutation.mutateAsync({
           storeId,
           products: productsPayload,
@@ -167,8 +169,10 @@ export default function AiMenuPageContent() {
           title: tStores('aiMenu.review.saveSuccess', { count: productsPayload.length }),
           type: 'success',
         });
+        console.log("succe")
         router.push(`/dashboard/stores/products/${storeId}`);
       } catch (error) {
+        console.log("Error in Bulk products" , error)
         const axiosError = error as AxiosError<{ message?: string | string[] }>;
         const serverMessage = axiosError?.response?.data?.message;
         const formattedMessage = Array.isArray(serverMessage)
@@ -377,7 +381,10 @@ export default function AiMenuPageContent() {
               {tStores('aiMenu.review.readyText', { count: products.length, id })}
             </span>
 
-            <Button type="submit" disabled={bulkCreateMutation.isPending}>
+            <Button type="submit" onClick={()=>formik.handleSubmit()} 
+            // disabled={bulkCreateMutation.isPending}
+            
+            >
               {bulkCreateMutation.isPending ? (
                 <>
                   <Loader2 className="me-2 size-4 animate-spin" />
