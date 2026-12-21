@@ -49,8 +49,19 @@ export default function ProductReviewCard({
 
   const handleTogglePricingMode = (hasVariants: boolean) => {
     setFieldValue(`${basePath}.hasVariants`, hasVariants);
-    if (hasVariants && product.variants.length === 0) {
-      setFieldValue(`${basePath}.variants`, [{ value: '', price: product.price || '' }]);
+    if (hasVariants) {
+      const filled = product.variants.filter((v) => v.value.trim() || v.price.trim());
+      if (filled.length < 2) {
+        setFieldValue(`${basePath}.variants`, [
+          { value: filled[0]?.value ?? '', price: filled[0]?.price || product.price || '' },
+          { value: '', price: '' },
+        ]);
+      }
+    } else {
+      if (!product.price && product.variants[0]?.price) {
+        setFieldValue(`${basePath}.price`, product.variants[0].price);
+      }
+      setFieldValue(`${basePath}.attributeId`, '');
     }
   };
 
@@ -63,6 +74,13 @@ export default function ProductReviewCard({
 
   const handleRemoveVariant = (variantIndex: number) => {
     const next = product.variants.filter((_, i) => i !== variantIndex);
+    if (next.length <= 1) {
+      setFieldValue(`${basePath}.hasVariants`, false);
+      setFieldValue(`${basePath}.price`, next[0]?.price ?? '');
+      setFieldValue(`${basePath}.attributeId`, '');
+      setFieldValue(`${basePath}.variants`, [{ value: '', price: '' }]);
+      return;
+    }
     setFieldValue(`${basePath}.variants`, next);
   };
 

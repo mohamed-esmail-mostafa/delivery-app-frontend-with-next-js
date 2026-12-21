@@ -97,8 +97,8 @@ Return JSON strictly matching this schema:
 }
 
 Rules:
-- If an item has multiple prices for sizes, weights, or options (e.g. S/M/L, 1/2 kg / 1 kg, Regular/Large), set "price" to null and put every option and its numeric price inside "variants" as { "value": "...", "price": number }.
-- If an item has only a single price, set "price" to the numeric value and "variants" to [].
+- If an item has ONLY ONE price (even if a size/unit is mentioned), treat it as a simple single-price item: set "price" to that numeric value and "variants" to [].
+- ONLY if an item has 2 or more different prices for sizes, weights, or options (e.g. S/M/L, 1/2 kg / 1 kg, Regular/Large), set "price" to null and put every option and its numeric price inside "variants" as { "value": "...", "price": number }.
 - Do not invent missing prices. If no price exists, set "price" to null and "variants" to [].
 - Always provide a clean English "imageQuery" describing the meal.`,
       },
@@ -128,18 +128,20 @@ Rules:
               .filter((v): v is { value: string; price: number } => v !== null)
           : [];
 
-        const singlePrice =
-          variants.length === 0 &&
-          typeof product.price === 'number' &&
-          Number.isFinite(product.price)
-            ? product.price
-            : null;
+        const hasMultipleVariants = variants.length > 1;
+        const singlePrice = hasMultipleVariants
+          ? null
+          : variants.length === 1
+            ? variants[0].price
+            : typeof product.price === 'number' && Number.isFinite(product.price)
+              ? product.price
+              : null;
 
         return {
           name,
           imageQuery,
           price: singlePrice,
-          variants,
+          variants: hasMultipleVariants ? variants : [],
         };
       })
       .filter((product) => product.name.length > 0);

@@ -65,7 +65,7 @@ export function parseManualMenuText(text: string): ImportedProductFormItem[] {
           })
           .filter((v): v is { value: string; price: string } => v !== null);
 
-        if (name && variants.length > 0) {
+        if (name && variants.length > 1) {
           return {
             id: createEmptyProductId(),
             name,
@@ -76,6 +76,20 @@ export function parseManualMenuText(text: string): ImportedProductFormItem[] {
             price: '',
             attributeId: '',
             variants,
+          };
+        }
+
+        if (name && variants.length === 1) {
+          return {
+            id: createEmptyProductId(),
+            name,
+            storeCategoryId: '',
+            image: '',
+            image_id: '',
+            hasVariants: false,
+            price: variants[0].price,
+            attributeId: '',
+            variants: [{ value: '', price: '' }],
           };
         }
       }
@@ -208,7 +222,13 @@ export default function MenuImportTabs({ onImportProducts }: MenuImportTabsProps
           categoryId?: number | null;
         }) => {
           const rawVariants = Array.isArray(item.variants) ? item.variants : [];
-          const hasVariants = rawVariants.length > 0;
+          const hasVariants = rawVariants.length > 1;
+          const resolvedSinglePrice =
+            rawVariants.length === 1
+              ? String(rawVariants[0].price)
+              : item.price !== null && item.price !== undefined
+                ? String(item.price)
+                : '';
 
           return {
             id: createEmptyProductId(),
@@ -217,10 +237,7 @@ export default function MenuImportTabs({ onImportProducts }: MenuImportTabsProps
             image: item.imageUrl ?? '',
             image_id: '',
             hasVariants,
-            price:
-              !hasVariants && item.price !== null && item.price !== undefined
-                ? String(item.price)
-                : '',
+            price: !hasVariants ? resolvedSinglePrice : '',
             attributeId: '',
             variants: hasVariants
               ? rawVariants.map((v) => ({

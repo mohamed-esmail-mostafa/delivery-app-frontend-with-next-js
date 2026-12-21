@@ -122,16 +122,17 @@ export default function AiMenuPageContent() {
       if (!storeId) return;
 
       const productsPayload: CreateProductPayload[] = values.products.map((item) => {
+        const isVariableProduct = item.hasVariants && item.variants.length > 1;
         const base: CreateProductPayload = {
           storeId,
           storeCategoryId: Number(item.storeCategoryId),
           name: item.name.trim(),
           ...(item.image ? { image: item.image } : {}),
           ...(item.image_id ? { image_id: item.image_id } : {}),
-          product_type: item.hasVariants ? 'variable' : 'simple',
+          product_type: isVariableProduct ? 'variable' : 'simple',
         };
 
-        if (item.hasVariants) {
+        if (isVariableProduct) {
           return {
             ...base,
             attributes: [
@@ -146,9 +147,13 @@ export default function AiMenuPageContent() {
           };
         }
 
+        const singlePrice = item.hasVariants
+          ? Number(item.variants[0]?.price ?? 0)
+          : Number(item.price);
+
         return {
           ...base,
-          price: Number(item.price),
+          price: singlePrice,
         };
       });
 

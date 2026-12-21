@@ -13,6 +13,7 @@ import useDeliveryCatalog from "@/hooks/use-delivery-catalog"
 import useAuth from "@/hooks/auth/use-auth"
 import Cookies from 'js-cookie'
 import HomeStoreTypes from "./home-store-types"
+import HomeStoresSection from "./home-stores-section"
 export default function HomeShell() {
   const [cartOpen, setCartOpen] = useState(false)
   const {isLoading , isAuthenticated , user}=useAuth()
@@ -54,17 +55,19 @@ export default function HomeShell() {
         <HomeStoreTypes />
         <HomeBannersSection />
         <HomeCategoriesSection />
+        <HomeStoresSection />
 
-        <HomePopularProducts
+
+        {/* <HomePopularProducts
           products={products}
           cartQuantities={cartQuantities}
           onAddToCart={addToCart}
           onRemoveFromCart={removeFromCart}
           onResetFilters={resetFilters}
-        />
+        /> */}
       </main>
 
-      <HomeCartSheet
+      {/* <HomeCartSheet
         open={cartOpen}
         onOpenChange={setCartOpen}
         entries={cartEntries}
@@ -72,7 +75,7 @@ export default function HomeShell() {
         onAdd={addToCart}
         onRemove={removeFromCart}
         onClear={clearCart}
-      />
+      /> */}
 
       <HomeBottomNav
         totalItems={totalItems}
