@@ -22,15 +22,9 @@ import ThemeSwitcher from "@/components/ui/theme-switcher"
 import useHomeLinks from "@/hooks/use-home-links"
 import { cn } from "@/lib/utils"
 
-interface HomeBottomNavProps {
-  totalItems: number
-  onOpenCart: () => void
-}
 
-export default function HomeBottomNav({
-  totalItems,
-  onOpenCart,
-}: HomeBottomNavProps) {
+
+export default function HomeBottomNav() {
   const { t } = useTranslation("home")
   const { bottomNavLinks, links } = useHomeLinks()
   const [sheetOpen, setSheetOpen] = useState(false)
@@ -111,12 +105,12 @@ export default function HomeBottomNav({
                       aria-hidden="true"
                     />
 
-                    {totalItems > 0 && (
+                    {/* {totalItems > 0 && (
                       <span
                         aria-hidden="true"
                         className="absolute -end-1 -top-1 size-2.5 rounded-full border-2 border-background bg-primary"
                       />
-                    )}
+                    )} */}
                   </span>
 
                   <span className="max-w-full truncate leading-none">
@@ -170,10 +164,10 @@ export default function HomeBottomNav({
 
                     <Button
                       type="button"
-                      onClick={() => {
-                        setSheetOpen(false)
-                        onOpenCart()
-                      }}
+                      // onClick={() => {
+                      //   setSheetOpen(false)
+                      //   onOpenCart()
+                      // }}
                       className="h-12 w-full justify-between rounded-2xl px-4 font-semibold shadow-sm"
                     >
                       <span className="flex items-center gap-2">
@@ -185,7 +179,7 @@ export default function HomeBottomNav({
                         variant="secondary"
                         className="min-w-7 justify-center rounded-full"
                       >
-                        {totalItems}
+                        {/* {totalItems} */}
                       </Badge>
                     </Button>
 

@@ -80,7 +80,8 @@ export default function AssignCategoriesDialog({
         type: 'success',
       });
       onOpenChange(false);
-    } catch {
+    } catch(error) {
+      console.log("Error assign category",error)
       toast.add({
         title: tStores('assignCategories.error'),
         type: 'error',

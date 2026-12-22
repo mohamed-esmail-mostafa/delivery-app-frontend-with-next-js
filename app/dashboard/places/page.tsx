@@ -16,6 +16,7 @@ import PlaceDialog from "@/components/dashboard/places/place-dialog";
 
 import { Plus, RefreshCw } from "lucide-react";
 import Loading from "@/components/ui/loading";
+import CloudinaryDialog from "@/components/common/cloudinary-sheet/cloudinary-sheet";
 
 export default function PlacesPage() {
     const { data = [], isLoading, isError, refetch, isFetching } = usePlaces();
@@ -55,6 +56,9 @@ export default function PlacesPage() {
                     </Button>
                 </div>
             </PageHeader>
+
+
+            <CloudinaryDialog />
 
             {isLoading ? (
                 <div className="py-10 text-center text-muted-foreground">

@@ -108,7 +108,9 @@
     "more": "More",
     "menuTitle": "Quick Menu",
     "menuDescription": "Jump to sections, open your bag, or adjust display preferences.",
-    "openBag": "Open delivery bag"
+    "openBag": "Open delivery bag",
+    "cart":"Cart",
+    "account":"Account"
   },
   "banners": {
     "error_title": "Unable to load banners",

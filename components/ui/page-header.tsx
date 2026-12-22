@@ -20,13 +20,13 @@ export default function PageHeader({
       {/* Header Content */}
       <div className="flex items-center gap-4 min-w-0">
         {/* Icon */}
-        <div className="flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/10">
+        {/* <div className="flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/10">
           {icon ?? <LayoutDashboard size={26} strokeWidth={1.8} />}
-        </div>
+        </div> */}
 
         {/* Title & Subtitle */}
         <div className="min-w-0 space-y-1">
-          <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-slate-900 dark:text-white truncate">
+          <h1 className="text-xl sm:text-md lg:text-xl font-bold tracking-tight text-slate-900 dark:text-white truncate">
             {title}
           </h1>
 

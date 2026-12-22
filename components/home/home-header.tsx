@@ -14,19 +14,13 @@ import useAuth from "@/hooks/auth/use-auth"
 import AuthMenu from "../ui/auth-menu"
 import useSettings from "@/hooks/settings/use-settings"
 
-interface HomeHeaderProps {
-  totalItems: number
-  onOpenCart: () => void
-}
 
-export default function HomeHeader({
-  totalItems,
-  onOpenCart,
-}: HomeHeaderProps) {
+
+export default function HomeHeader() {
   const { t } = useTranslation("home")
   const {isAuthenticated}=useAuth()
   const{settings}=useSettings()
-console.log(settings)
+
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 md:px-6">

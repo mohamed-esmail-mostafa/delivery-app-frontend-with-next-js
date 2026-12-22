@@ -1,7 +1,5 @@
 "use client"
-
 import HomeShell from "@/components/home/home-shell"
-
 export default function Page() {
   return <HomeShell />
 }

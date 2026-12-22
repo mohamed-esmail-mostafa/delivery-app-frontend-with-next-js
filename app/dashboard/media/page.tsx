@@ -8,14 +8,14 @@ import { Calendar, ChevronLeft, ChevronRight, HardDrive, ImageIcon, Maximize2, R
 import React, { useState } from 'react'
 
 export default function MediaPage() {
-     const [cursor, setCursor] = useState<string | null>(null)
+    const [cursor, setCursor] = useState<string | null>(null)
     const [cursorHistory, setCursorHistory] = useState<(string | null)[]>([])
     const [preview, setPreview] = useState<string | null>(null)
     const {data,isError, isLoading,isFetching,refetch}=useMedia(cursor)
     const {tMedia,isArabic}=useImports()
 
 
-      const images = data?.images ?? []
+    const images = data?.images ?? []
     const nextCursor = data?.nextCursor ?? null
 
     const handleNext = () => {

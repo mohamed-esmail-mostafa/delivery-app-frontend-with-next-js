@@ -20,5 +20,7 @@
   "created_at": "Uploaded on",
   "loading": "Loading media...",
   "empty": "No images available",
-  "page": "Page {{page}}"
+  "page": "Page {{page}}",
+  "choose-this-image":"Select Image",
+  "open-gallery":"Open Gallery"
 }

@@ -1,4 +1,8 @@
 {
+  "home":{
+    "title":"Shop by category",
+    "subtitle":"Discover stores and services available near you"
+  },
   "page": {
     "title": "Store Types",
     "subtitle": "Manage storefront categories and visual cards shown across places.",

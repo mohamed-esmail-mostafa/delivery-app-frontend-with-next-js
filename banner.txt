@@ -1,0 +1,74 @@
+import { Button } from '@/components/ui/button';
+import { Banner } from '@/types/banner';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import React from 'react'
+
+interface BannerSlideProps {
+  banner: Banner;
+  isArabic: boolean;
+  cta: string;
+}
+
+
+export default function HomeBannerSlide({
+  banner,
+  isArabic,
+  cta,
+}: BannerSlideProps) {
+  return (
+   <div className="relative isolate flex min-h-[320px] w-full items-center overflow-hidden rounded-3xl bg-muted sm:min-h-[400px] lg:min-h-[480px]">
+
+      {/* Background image */}
+      <img
+        src={banner.image}
+        alt={banner.title}
+        className="absolute inset-0 -z-20 size-full object-cover"
+        
+        loading="lazy"
+      />
+
+      {/* Dark overlay */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/45 to-transparent rtl:bg-gradient-to-l" />
+
+      {/* Content */}
+      <div
+        className={`relative z-10 w-full max-w-2xl space-y-5 px-8 py-12 text-white sm:px-14 lg:px-20 ${isArabic ? "text-right" : "text-left"
+          }`}
+      >
+        <div className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-medium text-white backdrop-blur-md">
+          {banner.slug.replaceAll("-", " ")}
+        </div>
+
+        <h2 className="max-w-xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-6xl">
+          {banner.title}
+        </h2>
+
+        <p className="max-w-lg text-sm leading-7 text-white/85 sm:text-base lg:text-lg">
+          {banner.content}
+        </p>
+
+        <Button
+
+          size="lg"
+          className="h-12 gap-3 rounded-xl px-7 font-semibold shadow-lg"
+        >
+          <a
+            href={banner.link}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {cta}
+            {isArabic ? (
+              <ArrowLeft className="size-4" />
+            ) : (
+              <ArrowRight className="size-4" />
+            )}
+          </a>
+        </Button>
+      </div>
+
+      {/* Bottom decoration */}
+      <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+    </div>
+  )
+}
