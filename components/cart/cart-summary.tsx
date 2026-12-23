@@ -8,11 +8,14 @@ import { Separator } from '@/components/ui/separator';
 import { toast } from '@/components/ui/toast';
 import useCart from '@/hooks/cart/use-cart';
 import useImports from '@/hooks/use-imports';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export default function CartSummary() {
   const { totalItems, totalPrice, uniqueProducts, clearCart, hasHydrated } = useCart();
   const { tCart, isArabic } = useImports();
   const currency = tCart('currency');
+  const router  = useRouter()
 
   if (!hasHydrated) {
     return (
@@ -93,6 +96,7 @@ export default function CartSummary() {
           size="lg"
           disabled={totalItems === 0}
           className="w-full gap-2 rounded-xl"
+          onClick={()=>router.push("/checkout")}
         >
           <span>{tCart('summary.checkout')}</span>
           <ArrowRight className={`size-4 ${isArabic ? 'rotate-180' : ''}`} />

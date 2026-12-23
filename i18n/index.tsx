@@ -17,6 +17,7 @@ import enStores from './locales/en/stores.json'
 import enMedia from './locales/en/media.json'
 import enProducts from './locales/en/products.json'
 import enCart from './locales/en/cart.json'
+import enCheckout from './locales/en/checkout.json'
 // Arabic Files
 import arDashboard from "./locales/ar/dashboard.json"
 import arHome from "./locales/ar/home.json"
@@ -32,7 +33,7 @@ import arStores from './locales/ar/stores.json'
 import arMedia from './locales/ar/media.json'
 import arProducts from './locales/ar/products.json'
 import arCart from './locales/ar/cart.json'
-
+import arCheckout from './locales/ar/checkout.json'
 
 
 
@@ -56,7 +57,8 @@ if (!i18n.isInitialized) {
           stores: enStores,
           media: enMedia,
           products: enProducts,
-          cart: enCart
+          cart: enCart,
+          checkout:enCheckout
         },
         ar: {
           dashboard: arDashboard,
@@ -72,7 +74,8 @@ if (!i18n.isInitialized) {
           stores: arStores,
           media: arMedia,
           products: arProducts,
-          cart: arCart
+          cart: arCart,
+          checkout:arCheckout
         },
       },
       supportedLngs: ["en", "ar"],
@@ -91,7 +94,8 @@ if (!i18n.isInitialized) {
         "places",
         "media",
         "products",
-        "cart"
+        "cart",
+        "checkout"
       ],
 
       detection: {

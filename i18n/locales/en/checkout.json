@@ -1,0 +1,107 @@
+{
+  "title": "Checkout",
+  "subtitle": "Complete your delivery details and confirm your order.",
+  "backToCart": "Back to Cart",
+  "currency": "EGP",
+  "empty": {
+    "title": "Your cart is empty",
+    "description": "Add products to your cart before proceeding to checkout.",
+    "cta": "Browse Products"
+  },
+  "shipping": {
+    "title": "Delivery Information",
+    "description": "Enter your contact details and delivery address.",
+    "customerName": "Full Name",
+    "customerNamePlaceholder": "e.g. Mohamed Esmail",
+    "phone": "Phone Number",
+    "phonePlaceholder": "01xxxxxxxxx",
+    "area": "Delivery Area",
+    "areaPlaceholder": "Select delivery area",
+    "areasLoading": "Loading areas...",
+    "areasError": "Failed to load delivery areas.",
+    "retry": "Retry",
+    "noAreas": "No delivery areas available",
+    "address": "Delivery Address",
+    "addressPlaceholder": "Street name, building number, floor, apartment...",
+    "deliveryFeeBadge": "Delivery fee: {{fee}} {{currency}}"
+  },
+  "payment": {
+    "title": "Payment Method",
+    "description": "Choose how you would like to pay for your order.",
+    "methods": {
+      "cash": {
+        "label": "Cash on Delivery",
+        "description": "Pay with cash when your order arrives"
+      },
+      "credit_card": {
+        "label": "Credit / Debit Card",
+        "description": "Pay securely by card"
+      },
+      "vodafone_cash": {
+        "label": "Vodafone Cash",
+        "description": "Pay via Vodafone Cash wallet"
+      },
+      "instapay": {
+        "label": "InstaPay",
+        "description": "Instant bank transfer via InstaPay"
+      }
+    }
+  },
+  "summary": {
+    "title": "Order Summary",
+    "storeGroup": "Store #{{id}}",
+    "itemsCount": "{{count}} items",
+    "quantityShort": "Qty: {{count}}",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Delivery Fee",
+    "total": "Grand Total",
+    "placeOrder": "Place Order",
+    "placingOrder": "Placing Order..."
+  },
+  "validation": {
+    "nameRequired": "Full name is required",
+    "nameMin": "Name must be at least 2 characters",
+    "phoneRequired": "Phone number is required",
+    "phoneInvalid": "Enter a valid phone number",
+    "areaRequired": "Please select a delivery area",
+    "addressRequired": "Delivery address is required",
+    "addressMin": "Please enter a more detailed address"
+  },
+  "toast": {
+    "orderSuccess": "Order placed successfully!",
+    "orderError": "Failed to place order. Please try again."
+  },
+  "success": {
+    "title": "Order Placed Successfully!",
+    "subtitle": "Thank you for your order. We have received it and started processing.",
+    "orderNumber": "Order Number",
+    "copyCode": "Copy",
+    "copied": "Copied",
+    "statusLabel": "Status",
+    "statuses": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "preparing": "Preparing",
+      "on_the_way": "On the Way",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "customerDetails": "Customer & Delivery Details",
+    "customerName": "Customer Name",
+    "phone": "Phone",
+    "area": "Area",
+    "address": "Address",
+    "paymentMethod": "Payment Method",
+    "createdAt": "Order Date",
+    "storeOrders": "Order Breakdown by Store",
+    "storeTitle": "Store #{{id}}",
+    "storeTotal": "Store Total",
+    "totalsTitle": "Payment Summary",
+    "itemsSubtotal": "Items Subtotal",
+    "deliveryFee": "Delivery Fee",
+    "grandTotal": "Total Paid / Due",
+    "continueShopping": "Continue Shopping",
+    "notFoundTitle": "Order Details Unavailable",
+    "notFoundDescription": "We could not find saved details for order {{code}} in this session."
+  }
+}

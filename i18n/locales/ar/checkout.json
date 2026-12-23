@@ -1,0 +1,107 @@
+{
+  "title": "إتمام الطلب",
+  "subtitle": "أكمل بيانات التوصيل وأكّد طلبك.",
+  "backToCart": "العودة للسلة",
+  "currency": "ج.م",
+  "empty": {
+    "title": "سلة التسوق فارغة",
+    "description": "أضف منتجات إلى سلة التسوق قبل المتابعة لإتمام الطلب.",
+    "cta": "تصفح المنتجات"
+  },
+  "shipping": {
+    "title": "بيانات التوصيل",
+    "description": "أدخل بيانات التواصل وعنوان التوصيل.",
+    "customerName": "الاسم بالكامل",
+    "customerNamePlaceholder": "مثال: محمد إسماعيل",
+    "phone": "رقم الهاتف",
+    "phonePlaceholder": "01xxxxxxxxx",
+    "area": "منطقة التوصيل",
+    "areaPlaceholder": "اختر منطقة التوصيل",
+    "areasLoading": "جاري تحميل المناطق...",
+    "areasError": "تعذر تحميل مناطق التوصيل.",
+    "retry": "إعادة المحاولة",
+    "noAreas": "لا توجد مناطق توصيل متاحة",
+    "address": "عنوان التوصيل بالتفصيل",
+    "addressPlaceholder": "اسم الشارع، رقم العقار، الدور، الشقة...",
+    "deliveryFeeBadge": "رسوم التوصيل: {{fee}} {{currency}}"
+  },
+  "payment": {
+    "title": "طريقة الدفع",
+    "description": "اختر طريقة الدفع المناسبة لك.",
+    "methods": {
+      "cash": {
+        "label": "الدفع عند الاستلام",
+        "description": "ادفع نقداً عند وصول الطلب"
+      },
+      "credit_card": {
+        "label": "بطاقة ائتمان / خصم مباشر",
+        "description": "الدفع الإلكتروني بالبطاقة"
+      },
+      "vodafone_cash": {
+        "label": "فودافون كاش",
+        "description": "الدفع عبر محفظة فودافون كاش"
+      },
+      "instapay": {
+        "label": "إنستا باي (InstaPay)",
+        "description": "تحويل بنكي فوري عبر إنستا باي"
+      }
+    }
+  },
+  "summary": {
+    "title": "ملخص الطلب",
+    "storeGroup": "متجر رقم #{{id}}",
+    "itemsCount": "{{count}} منتج",
+    "quantityShort": "الكمية: {{count}}",
+    "subtotal": "المجموع الفرعي",
+    "deliveryFee": "رسوم التوصيل",
+    "total": "الإجمالي الكلي",
+    "placeOrder": "تأكيد وإرسال الطلب",
+    "placingOrder": "جاري إرسال الطلب..."
+  },
+  "validation": {
+    "nameRequired": "الاسم بالكامل مطلوب",
+    "nameMin": "يجب أن يكون الاسم حرفين على الأقل",
+    "phoneRequired": "رقم الهاتف مطلوب",
+    "phoneInvalid": "أدخل رقم هاتف صحيحاً",
+    "areaRequired": "يرجى اختيار منطقة التوصيل",
+    "addressRequired": "عنوان التوصيل مطلوب",
+    "addressMin": "يرجى إدخال عنوان أكثر تفصيلاً"
+  },
+  "toast": {
+    "orderSuccess": "تم إرسال الطلب بنجاح!",
+    "orderError": "حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى."
+  },
+  "success": {
+    "title": "تم إرسال طلبك بنجاح!",
+    "subtitle": "شكراً لطلبك. تم استلام الطلب وجارٍ تجهيزه الآن.",
+    "orderNumber": "رقم الطلب",
+    "copyCode": "نسخ",
+    "copied": "تم النسخ",
+    "statusLabel": "الحالة",
+    "statuses": {
+      "pending": "قيد الانتظار",
+      "accepted": "تم القبول",
+      "preparing": "جاري التجهيز",
+      "on_the_way": "في الطريق",
+      "delivered": "تم التوصيل",
+      "cancelled": "ملغي"
+    },
+    "customerDetails": "بيانات العميل والتوصيل",
+    "customerName": "اسم العميل",
+    "phone": "رقم الهاتف",
+    "area": "المنطقة",
+    "address": "العنوان",
+    "paymentMethod": "طريقة الدفع",
+    "createdAt": "تاريخ الطلب",
+    "storeOrders": "تفاصيل الطلب حسب المتجر",
+    "storeTitle": "متجر رقم #{{id}}",
+    "storeTotal": "إجمالي المتجر",
+    "totalsTitle": "ملخص المدفوعات",
+    "itemsSubtotal": "مجموع المنتجات",
+    "deliveryFee": "رسوم التوصيل",
+    "grandTotal": "الإجمالي المستحق",
+    "continueShopping": "متابعة التسوق",
+    "notFoundTitle": "تفاصيل الطلب غير متاحة",
+    "notFoundDescription": "لم نتمكن من العثور على تفاصيل الطلب رقم {{code}} في هذه الجلسة."
+  }
+}
