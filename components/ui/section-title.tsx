@@ -1,6 +1,6 @@
 import React from 'react'
 
-export default function SectionTitle({title,subtitle}:{title:string , subtitle?:string}) {
+export default function SectionTitle({title,subtitle,children}:{title:string , subtitle?:string , children?:React.ReactNode}) {
   return (
     <div className="mb-5 flex items-center justify-between">
         <div>
@@ -16,6 +16,9 @@ export default function SectionTitle({title,subtitle}:{title:string , subtitle?:
         {/* {isFetching && (
           <span className="size-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
         )} */}
+        <div>
+          {children}
+        </div>
       </div>
   )
 }

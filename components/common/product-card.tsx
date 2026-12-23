@@ -15,7 +15,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
-    <Card className="group flex h-full flex-col justify-between gap-0 overflow-hidden rounded-2xl border bg-card p-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+    <Card className="group flex h-full flex-col justify-between gap-0 overflow-hidden rounded-md  bg-card p-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
       <div>
         <ProductImage product={product} />
 

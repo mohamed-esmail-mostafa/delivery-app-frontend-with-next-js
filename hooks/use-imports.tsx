@@ -16,6 +16,7 @@ export default function useImports() {
   const { t: tStores } = useTranslation("stores")
   const { t: tMedia } = useTranslation("media")
   const { t: tProducts } = useTranslation("products")
+  const {t:tCart}=useTranslation("cart")
 
   const currentLanguage = i18n.resolvedLanguage || i18n.language || "ar"
   const isArabic = currentLanguage.startsWith("ar")
@@ -36,6 +37,7 @@ export default function useImports() {
     tStores,
     tMedia,
     tProducts,
+    tCart,
     i18n,
     isArabic,
     setTheme,

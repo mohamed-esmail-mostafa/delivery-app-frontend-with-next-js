@@ -45,9 +45,13 @@
   "invalid_email": "بريد إلكتروني غير صالح",
   "min_characters": "كلمة المرور يجب ألا تقل عن 8 أحرف",
   "clear_filters": " مسح الفلاتر ",
-  "delete-title":" مسح هذا العنصر ",
-  "delete-description":" هل انت متآكد من مسح هذا العنصر ؟   ",
-   "search":" بحث ",
+  "delete-title": " مسح هذا العنصر ",
+  "delete-description": " هل انت متآكد من مسح هذا العنصر ؟   ",
+  "search": " بحث ",
+  "try-again": " اعادة المحاولة ",
+  "error-happened": " حدثت مشكلة ",
+  "please-try-again": " يرجى المحاولة مرة أخرى. ",
+  "view-all": " عرض الكل ",
   "imagePicker": {
     "uploading": "جاري رفع الصورة...",
     "dragAndDrop": "اسحب وأفلت الصورة أو اضغط للرفع",
@@ -60,7 +64,7 @@
     "sizeHint": "PNG, JPG, WEBP, SVG · بحد أقصى {{max}} ميجابايت"
   },
   "loading": {
-        "message": "جاري التحميل، يرجى الانتظار...",
-        "please_wait": "يرجى الانتظار قليلاً"
-    }
+    "message": "جاري التحميل، يرجى الانتظار...",
+    "please_wait": "يرجى الانتظار قليلاً"
+  }
 }

@@ -1,24 +1,16 @@
 "use client"
 
 import { useState } from "react"
-
 import HomeBannersSection from "@/components/home/home-banners/home-banners-section"
-import HomeBottomNav from "@/components/home/home-bottom-nav"
-import HomeCartSheet from "@/components/home/home-cart-sheet"
 import HomeCategoriesSection from "@/components/home/home-categories-section"
 import HomeHeader from "@/components/home/home-header"
-import HomePopularProducts from "@/components/home/home-popular-products"
 import HomeSearchSection from "@/components/home/home-search-section"
 import useDeliveryCatalog from "@/hooks/use-delivery-catalog"
-import useAuth from "@/hooks/auth/use-auth"
-import Cookies from 'js-cookie'
 import HomeStoreTypes from "./store-type-section/home-store-types"
-import HomeStoresSection from "./home-stores-section"
-import HomePlaceProducts from "./home-place-products"
+import HomeStoresSection from "./home-stores-section/home-stores-section"
+import HomePlaceProducts from "./home-products-section/home-place-products"
 import BottomNavigation from "../common/bottom-navigation/bottom-navigation"
 export default function HomeShell() {
-  const [cartOpen, setCartOpen] = useState(false)
-  const { isLoading, isAuthenticated, user } = useAuth()
 
   const {
 
@@ -28,8 +20,6 @@ export default function HomeShell() {
 
     fastDeliveryOnly,
 
-
-    totalItems,
 
   } = useDeliveryCatalog()
 

@@ -16,6 +16,7 @@ import enCategories from './locales/en/categories.json'
 import enStores from './locales/en/stores.json'
 import enMedia from './locales/en/media.json'
 import enProducts from './locales/en/products.json'
+import enCart from './locales/en/cart.json'
 // Arabic Files
 import arDashboard from "./locales/ar/dashboard.json"
 import arHome from "./locales/ar/home.json"
@@ -30,6 +31,7 @@ import arCategories from './locales/ar/categories.json'
 import arStores from './locales/ar/stores.json'
 import arMedia from './locales/ar/media.json'
 import arProducts from './locales/ar/products.json'
+import arCart from './locales/ar/cart.json'
 
 
 
@@ -44,40 +46,41 @@ if (!i18n.isInitialized) {
           dashboard: enDashboard,
           home: enHome,
           settings: enSettings,
-          common:enCommon,
-          validations:enValidations,
-          storeTypes:enStoreTypes,
-          auth :enAuth,
-          users:enUsers,
-          places:enPlaces,
-          categories:enCategories,
-          stores:enStores,
-          media:enMedia,
-          products:enProducts
+          common: enCommon,
+          validations: enValidations,
+          storeTypes: enStoreTypes,
+          auth: enAuth,
+          users: enUsers,
+          places: enPlaces,
+          categories: enCategories,
+          stores: enStores,
+          media: enMedia,
+          products: enProducts,
+          cart: enCart
         },
         ar: {
           dashboard: arDashboard,
           home: arHome,
           settings: arSettings,
-          common:arCommon,
-          validations:arValidations,
-          storeTypes:arStoreTypes,
-          auth : arAuth,
-          users:arUsers,
-          places:arPlaces,
-          categories:arCategories,
-          stores:arStores,
-          media:arMedia,
-          products:arProducts
-
+          common: arCommon,
+          validations: arValidations,
+          storeTypes: arStoreTypes,
+          auth: arAuth,
+          users: arUsers,
+          places: arPlaces,
+          categories: arCategories,
+          stores: arStores,
+          media: arMedia,
+          products: arProducts,
+          cart: arCart
         },
       },
       supportedLngs: ["en", "ar"],
       fallbackLng: "ar",
       defaultNS: "dashboard",
       ns: [
-        "dashboard", 
-        "home", 
+        "dashboard",
+        "home",
         "settings",
         "common",
         "validations",
@@ -87,7 +90,8 @@ if (!i18n.isInitialized) {
         "users",
         "places",
         "media",
-        "products"
+        "products",
+        "cart"
       ],
 
       detection: {

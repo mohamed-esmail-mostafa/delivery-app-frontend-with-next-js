@@ -8,6 +8,7 @@
   "errorLoading": "Failed to load stores. Please try again.",
   "retry": "Retry",
   "show-stores":"Show Stores",
+  "near-stores":"Near Stores",
   "card": {
     "noImage": "No Image",
     "featured": "Featured",

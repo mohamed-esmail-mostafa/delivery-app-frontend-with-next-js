@@ -1,0 +1,33 @@
+{
+  "title": "Shopping Cart",
+  "subtitle": "Review your items, adjust quantities, and proceed to checkout.",
+  "itemsCount": "{{count}} items",
+  "continueShopping": "Continue Shopping",
+  "loading": "Loading your cart...",
+  "currency": "EGP",
+  "empty": {
+    "title": "Your cart is empty",
+    "description": "Looks like you haven't added any items yet. Explore stores and products near you.",
+    "cta": "Browse Products"
+  },
+  "item": {
+    "unitPrice": "Unit price",
+    "subtotal": "Subtotal",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "remove": "Remove item",
+    "removedToast": "Removed {{name}} from cart"
+  },
+  "summary": {
+    "title": "Order Summary",
+    "products": "Products",
+    "totalQuantity": "Total Quantity",
+    "subtotal": "Subtotal",
+    "deliveryNote": "Calculated at checkout",
+    "deliveryLabel": "Delivery Fee",
+    "total": "Total",
+    "checkout": "Proceed to Checkout",
+    "clearCart": "Clear Cart",
+    "clearedToast": "Cart cleared"
+  }
+}
